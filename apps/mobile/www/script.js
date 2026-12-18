@@ -462,21 +462,27 @@ document.addEventListener('DOMContentLoaded', () => {
     chatbroBody.scrollTop = chatbroBody.scrollHeight;
   }
 
-  // Web Audio Synthesizer Chime Sound FX
+  // Shared Web Audio Synthesizer Chime Sound FX (avoids browser AudioContext limit)
+  let sharedAudioCtx = null;
   function playAudioChime(freq = 587.33, duration = 0.15) {
     if (!soundFxEnabled) return;
     try {
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+      if (sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      const osc = sharedAudioCtx.createOscillator();
+      const gain = sharedAudioCtx.createGain();
       osc.type = 'sine';
       osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      gain.gain.setValueAtTime(0.1, sharedAudioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + duration);
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(sharedAudioCtx.destination);
       osc.start();
-      osc.stop(audioCtx.currentTime + duration);
+      osc.stop(sharedAudioCtx.currentTime + duration);
     } catch (e) {
       // Audio context fallback
     }
@@ -1958,6 +1964,9 @@ document.addEventListener('DOMContentLoaded', () => {
     reader.readAsDataURL(file);
   }
 
+  let activeCropScanController = null;
+  let activeCropScanTimer = null;
+
   function runCropImageAnalysis(base64Data, classHint, showInChat = true) {
     if (showInChat) {
       const windowEl = document.getElementById('chatbroWindow');
@@ -1975,13 +1984,32 @@ document.addEventListener('DOMContentLoaded', () => {
       scanOutputContent.innerHTML = '<p style="color:#60a5fa;">🔍 <strong>Agrofy AI Crop Scanner:</strong> Analyzing crop leaf features &amp; disease markers...</p>';
     }
 
+    if (activeCropScanController) {
+      activeCropScanController.abort();
+    }
+    if (activeCropScanTimer) {
+      clearTimeout(activeCropScanTimer);
+    }
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    activeCropScanController = controller;
+    if (controller) {
+      activeCropScanTimer = setTimeout(() => controller.abort(), 8000);
+    }
+
     fetch('/api/analyze-crop-image', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image: base64Data, class_hint: classHint, user_id: 1 })
+      body: JSON.stringify({ image: base64Data, class_hint: classHint, user_id: 1 }),
+      signal: controller ? controller.signal : undefined
     })
-    .then(function(res) { return res.json(); })
+    .then(function(res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
     .then(function(data) {
+      if (activeCropScanTimer) clearTimeout(activeCropScanTimer);
+      if (activeCropScanController === controller) activeCropScanController = null;
       if (data.success && data.analysis) {
         displayCropAnalysisResults(data.analysis, showInChat);
       } else {
@@ -1989,6 +2017,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     })
     .catch(function(err) {
+      if (activeCropScanTimer) clearTimeout(activeCropScanTimer);
+      if (err && err.name === 'AbortError' && activeCropScanController !== controller) {
+        return;
+      }
+      if (activeCropScanController === controller) activeCropScanController = null;
       console.warn('Image analysis API warning:', err);
       displayCropAnalysisResults({
         status: 'Defected (Diseased)',
