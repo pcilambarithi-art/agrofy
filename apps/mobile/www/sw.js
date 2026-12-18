@@ -1,4 +1,4 @@
-const CACHE_NAME = 'agrofy-app-v2.1.0';
+const CACHE_NAME = 'agrofy-app-v2.2.0';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -26,19 +26,41 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || url.pathname.startsWith('/api/') || url.pathname.startsWith('/downloads/')) {
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) {
+    return;
+  }
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/downloads/')) {
     return;
   }
 
+  const isHtmlNav = event.request.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html';
+  if (isHtmlNav) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Stale-While-Revalidate for static CSS/JS/icons/manifest (near-zero wait across 200 devices)
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response && response.status === 200 && url.origin === self.location.origin) {
+    caches.match(event.request).then((cached) => {
+      const networkFetch = fetch(event.request).then((response) => {
+        if (response && response.status === 200) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return response;
-      })
-      .catch(() => caches.match(event.request))
+      }).catch(() => cached);
+
+      return cached || networkFetch;
+    })
   );
 });

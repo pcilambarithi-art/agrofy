@@ -127,6 +127,10 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       location.hash = `#${targetPageId}`;
     }
+
+    if (typeof window.__syncParticleLoop === 'function') {
+      window.__syncParticleLoop();
+    }
   }
 
   // Header Modules Dropdown Toggle
@@ -1182,64 +1186,94 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let currentLang = 'en';
 
-  // 8. HERO LIQUID PARTICLE CANVAS ANIMATION
+  // 8. HERO LIQUID PARTICLE CANVAS ANIMATION (PAUSED WHEN OFFSCREEN OR TAB HIDDEN)
   const canvas = document.getElementById('liquidCanvas');
   if (canvas) {
-    const ctx = canvas.getContext('2d');
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      let resizeTimer = null;
+      let particleRafId = null;
 
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
+      window.addEventListener('resize', () => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }, 150);
+      }, { passive: true });
 
-    class LiquidParticle {
-      constructor() { this.reset(); }
-      reset() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.radius = Math.random() * 3.5 + 1.2;
-        this.vx = (Math.random() - 0.5) * 0.35;
-        this.vy = (Math.random() - 0.5) * 0.35;
-        this.alpha = Math.random() * 0.4 + 0.15;
-        this.color = Math.random() > 0.5 ? '37, 99, 235' : '96, 165, 250';
-      }
-      update() {
-        this.x += this.vx; this.y += this.vy;
-        if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) this.reset();
-      }
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
-        ctx.fill();
-      }
-    }
-
-    const particles = Array.from({ length: 45 }, () => new LiquidParticle());
-
-    function animateParticles() {
-      ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 110) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(37, 99, 235, ${0.18 * (1 - dist / 110)})`;
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-          }
+      class LiquidParticle {
+        constructor() { this.reset(); }
+        reset() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.radius = Math.random() * 3.5 + 1.2;
+          this.vx = (Math.random() - 0.5) * 0.35;
+          this.vy = (Math.random() - 0.5) * 0.35;
+          this.alpha = Math.random() * 0.4 + 0.15;
+          this.color = Math.random() > 0.5 ? '37, 99, 235' : '96, 165, 250';
+        }
+        update() {
+          this.x += this.vx; this.y += this.vy;
+          if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) this.reset();
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+          ctx.fill();
         }
       }
-      particles.forEach(p => { p.update(); p.draw(); });
-      requestAnimationFrame(animateParticles);
+
+      const particleCount = window.innerWidth < 768 ? 14 : 32;
+      const particles = Array.from({ length: particleCount }, () => new LiquidParticle());
+
+      function shouldAnimateParticles() {
+        const homeSection = document.getElementById('home');
+        return !document.hidden && (!homeSection || homeSection.classList.contains('active'));
+      }
+
+      function animateParticles() {
+        if (!shouldAnimateParticles()) {
+          particleRafId = null;
+          return;
+        }
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 12100) {
+              const dist = Math.sqrt(distSq);
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(37, 99, 235, ${0.18 * (1 - dist / 110)})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        particles.forEach(p => { p.update(); p.draw(); });
+        particleRafId = requestAnimationFrame(animateParticles);
+      }
+
+      window.__syncParticleLoop = function() {
+        if (shouldAnimateParticles() && particleRafId === null) {
+          particleRafId = requestAnimationFrame(animateParticles);
+        }
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        window.__syncParticleLoop();
+      });
+
+      window.__syncParticleLoop();
     }
-    animateParticles();
   }
 
   // 9. INITIALIZE TICKER MARQUEE & HERO TICKER GRID
@@ -1378,7 +1412,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (mandiSearchInput) {
-    mandiSearchInput.addEventListener('input', applyInsightsFilters);
+    let searchFilterTimer = null;
+    mandiSearchInput.addEventListener('input', () => {
+      if (searchFilterTimer) clearTimeout(searchFilterTimer);
+      searchFilterTimer = setTimeout(applyInsightsFilters, 120);
+    });
   }
 
   if (cropFilterPills) {
@@ -2212,10 +2250,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+    if (typeof AbortController === 'undefined') {
+      return fetch(url, options);
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function runVersionCheck(silent = false) {
     if (checkVersionBtn) checkVersionBtn.disabled = true;
     try {
-      const res = await fetch('/api/version');
+      const res = await fetchWithTimeout('/api/version', {}, 8000);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       applyVersionUI(data);
       if (!silent) {
@@ -2235,7 +2287,8 @@ document.addEventListener('DOMContentLoaded', () => {
       updateFeaturesBtn.textContent = '⏳ Updating...';
     }
     try {
-      const res = await fetch('/api/update-features', { method: 'POST' });
+      const res = await fetchWithTimeout('/api/update-features', { method: 'POST' }, 8000);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       applyVersionUI(data);
       try { localStorage.setItem('agrofy_feature_version', data.activeFeatureVersion); } catch (e) {}
@@ -2354,7 +2407,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Agrofy-iOS-Project.zip': 'pkgSize-ios'
     };
     try {
-      const res = await fetch('/api/downloads');
+      const res = await fetchWithTimeout('/api/downloads', {}, 8000);
       if (!res.ok) throw new Error('Failed to load package metadata');
       const data = await res.json();
       if (data && Array.isArray(data.packages)) {
