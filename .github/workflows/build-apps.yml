@@ -14,12 +14,16 @@ jobs:
         with:
           node-version: '20'
       - name: Sync Web Assets to Desktop
+        shell: bash
         run: |
           mkdir -p apps/desktop/www/assets
           cp index.html style.css script.js manifest.json sw.js apps/desktop/www/
           cp assets/* apps/desktop/www/assets/
       - name: Build Windows Installer (.exe)
+        shell: bash
         working-directory: apps/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
         run: |
           npm install
           npm run dist:win
@@ -83,17 +87,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Sync Web Assets & Build Unsigned iOS Archive
+      - name: Sync Web Assets
         working-directory: apps/mobile
         run: |
           mkdir -p www/assets
           cp ../../index.html ../../style.css ../../script.js ../../manifest.json ../../sw.js www/
           cp ../../assets/* www/assets/
+      - name: Install Capacitor & Generate iOS Project
+        working-directory: apps/mobile
+        env:
+          LANG: en_US.UTF-8
+        run: |
           npm install
-          npx cap add ios
+          if [ ! -d "ios" ]; then npx cap add ios; fi
           npx cap sync ios
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+      - name: Build Unsigned iOS App Bundle
+        working-directory: apps/mobile
+        run: |
+          if [ -d "ios/App/App.xcworkspace" ]; then
+            xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -destination "generic/platform=iOS" -derivedDataPath ios/App/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO build
+          else
+            xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination "generic/platform=iOS" -derivedDataPath ios/App/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO build
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: Agrofy-iOS-App-Bundle
-          path: apps/mobile/ios/App/build/Release-iphoneos/App.app
+          path: apps/mobile/ios/App/DerivedData/Build/Products/Release-iphoneos/App.app
