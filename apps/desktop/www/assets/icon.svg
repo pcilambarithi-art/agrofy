@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="agrofyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="50%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#A7F3D0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#agrofyBg)"/>
+  <circle cx="256" cy="256" r="185" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="6"/>
+  <path d="M168 352 C142 260 198 158 356 132 C368 270 304 356 206 356 C188 356 176 354 168 352 Z" fill="none" stroke="url(#leafGrad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 382 C170 330 225 278 308 214" fill="none" stroke="#34D399" stroke-width="24" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "name": "agrofy-desktop",
+  "version": "2.1.0",
+  "description": "Agrofy AI Desktop Application for Windows & macOS",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable",
+    "dist:mac": "electron-builder --mac dmg zip"
+  },
+  "build": {
+    "appId": "in.agrofy.desktop",
+    "productName": "Agrofy",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "www/**/*"
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "www/assets/agrofy.ico"
+    },
+    "mac": {
+      "category": "public.app-category.business",
+      "target": ["dmg", "zip"]
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}

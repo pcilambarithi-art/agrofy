@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <AssemblyName>Agrofy</AssemblyName>
+    <RootNamespace>AgrofyDesktop</RootNamespace>
+    <ApplicationIcon>..\..\..\assets\agrofy.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>2.1.0</Version>
+    <Authors>Agrofy Technologies</Authors>
+    <Product>Agrofy AI Platform</Product>
+  </PropertyGroup>
+</Project>

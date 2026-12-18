@@ -1,0 +1,2639 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Agrofy — Sell to the Right Market, Every Time | அக்ரோஃபை</title>
+  <meta name="description" content="Agrofy connects Tamil Nadu farmers directly to high-yield wholesale markets with Agrofy AI, real-time price comparison, Tamil & English voice assistant, live GPS tracking map, weather predictions, seasonal crop advisory, transport logistics management, and farmgate cold storage.">
+  
+  <!-- Android, iOS & Desktop App PWA Meta Tags -->
+  <meta name="theme-color" content="#020617">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Agrofy">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="shortcut icon" href="/assets/agrofy.ico">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet.js Interactive Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Liquid Background Blobs -->
+  <div class="liquid-bg-container">
+    <div class="liquid-blob blob-1"></div>
+    <div class="liquid-blob blob-2"></div>
+    <div class="liquid-blob blob-3"></div>
+  </div>
+
+  <!-- Top Announcement Ticker Header Bar -->
+  <div class="top-announcement-bar">
+    <div class="ticker-wrapper">
+      <span class="live-badge"><span class="pulse-dot"></span> AGROFY LIVE MANDI TICKER</span>
+      <div class="ticker-track" id="headerTickerTrack">
+        <!-- Dynamic ticker populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="main-header">
+    <div class="nav-container">
+      <a href="#home" class="brand-logo page-nav-link" data-page="home">
+        <div class="logo-icon liquid-glass">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Agro<span class="accent-text">fy</span></span>
+          <span class="brand-sub">அக்ரோஃபை</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#home" class="page-nav-link active" data-page="home" data-en="Home" data-ta="முகப்பு">Home</a>
+        <a href="#farmers" class="page-nav-link" data-page="farmers" data-en="Farmers" data-ta="விவசாயிகள்">Farmers</a>
+        <a href="#buyers" class="page-nav-link" data-page="buyers" data-en="Buyers" data-ta="கொள்முதல்">Buyers</a>
+        <a href="#live-map" class="page-nav-link" data-page="live-map" data-en="Live Map" data-ta="நேரலை வரைபடம்">Live Map</a>
+        <a href="#market-insights" class="page-nav-link" data-page="market-insights" data-en="AI Prices" data-ta="AI விலை">AI Prices</a>
+
+        <div class="nav-dropdown" id="navMoreDropdown">
+          <button type="button" class="nav-dropdown-trigger" id="navMoreBtn" aria-expanded="false" aria-haspopup="true">
+            <span data-en="Modules" data-ta="சேவைகள்">Modules</span> <span class="chevron">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="#farmer-storage" class="page-nav-link" data-page="farmer-storage" data-en="🌾 Farm Cold Storage" data-ta="🌾 பண்ணை சேமிப்பு">🌾 Farm Cold Storage</a>
+            <a href="#logistics" class="page-nav-link" data-page="logistics" data-en="🚚 Transport & Charges" data-ta="🚚 போக்குவரத்து கட்டணம்">🚚 Transport & Charges</a>
+            <a href="#weather-advisory" class="page-nav-link" data-page="weather-advisory" data-en="⛅ Weather & Crop Advisory" data-ta="⛅ வானிலை & பயிர் வழிகாட்டி">⛅ Weather & Crop Advisory</a>
+            <a href="#map-analysis" class="page-nav-link" data-page="map-analysis" data-en="🗺️ TN Map Analysis" data-ta="🗺️ வரைபட பகுப்பாய்வு">🗺️ TN Map Analysis</a>
+            <a href="#cold-vault" class="page-nav-link" data-page="cold-vault" data-en="❄️ Cold Vault Network" data-ta="❄️ குளிர் கிடங்கு">❄️ Cold Vault Network</a>
+            <a href="#fertilizer" class="page-nav-link" data-page="fertilizer" data-en="🌱 Fertilizer & Leaf Scanner" data-ta="🌱 உரம் & இலை சோதனை">🌱 Fertilizer & Leaf Scanner</a>
+            <div class="nav-dropdown-divider"></div>
+            <a href="#impact" class="page-nav-link" data-page="impact" data-en="🌍 Impact & SDGs" data-ta="🌍 தாக்கம் & இலக்குகள்">🌍 Impact & SDGs</a>
+            <a href="#about" class="page-nav-link" data-page="about" data-en="👥 About Agrofy" data-ta="👥 எங்களைப் பற்றி">👥 About Agrofy</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Language Switcher -->
+        <button id="langToggleBtn" class="lang-btn liquid-btn-sm" aria-label="Toggle Language">
+          <span class="lang-flag">🇮🇳</span> <span id="currentLangLabel">தமிழ்</span>
+        </button>
+
+        <!-- Download / Install App Trigger -->
+        <button id="openDownloadAppBtn" class="get-app-btn" aria-label="Get Agrofy App" title="Download App for Windows, macOS, Android &amp; iOS">
+          <span aria-hidden="true">📲</span> <span class="get-app-btn-text" data-en="Get App" data-ta="ஆப்">Get App</span>
+        </button>
+
+        <!-- Settings Trigger -->
+        <button id="openSettingsBtn" class="settings-nav-btn" aria-label="Open Settings" title="Settings & Version">
+          <span aria-hidden="true">⚙️</span> <span class="settings-btn-text" data-en="Settings" data-ta="அமைப்புகள்">Settings</span>
+        </button>
+
+        <a href="#footer-pilot" class="btn btn-outline nav-pilot-btn liquid-hover page-nav-link" data-page="footer-pilot" data-en="Request Pilot" data-ta="பைலட் திட்டம்">Request Pilot</a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Stepper Breadcrumb Bar -->
+  <div class="page-stepper-bar">
+    <div class="stepper-container">
+      <div class="stepper-progress-wrap">
+        <div class="stepper-progress-bar" id="stepperProgressBar"></div>
+      </div>
+      <div class="stepper-text">
+        <span id="pageStepLabel">Page 1 of 14: Home Overview</span>
+      </div>
+      <div class="stepper-controls">
+        <button class="step-nav-btn" id="prevPageBtn" disabled title="Previous Page">← Prev</button>
+        <button class="step-nav-btn" id="nextPageBtn" title="Next Page">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Backdrop & Navigation -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <span class="mobile-drawer-brand">Agro<span class="accent-text">fy</span> Menu</span>
+      <button type="button" class="mobile-drawer-close" id="closeMobileDrawerBtn" aria-label="Close Menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#home" class="mobile-link page-nav-link" data-page="home">🏠 Home Overview</a>
+      <a href="#farmers" class="mobile-link page-nav-link" data-page="farmers">🌾 For Farmers</a>
+      <a href="#farmer-storage" class="mobile-link page-nav-link" data-page="farmer-storage">🧊 Farm Storage</a>
+      <a href="#buyers" class="mobile-link page-nav-link" data-page="buyers">🛒 For Buyers</a>
+      <a href="#logistics" class="mobile-link page-nav-link" data-page="logistics">🚚 Transport &amp; Charges</a>
+      <a href="#live-map" class="mobile-link page-nav-link" data-page="live-map">📍 Live GPS Map</a>
+      <a href="#market-insights" class="mobile-link page-nav-link" data-page="market-insights">📈 Agrofy AI Prediction</a>
+      <a href="#weather-advisory" class="mobile-link page-nav-link" data-page="weather-advisory">⛅ Weather &amp; Advisory</a>
+      <a href="#map-analysis" class="mobile-link page-nav-link" data-page="map-analysis">🗺️ Map Analysis</a>
+      <a href="#cold-vault" class="mobile-link page-nav-link" data-page="cold-vault">❄️ Cold Vault Hubs</a>
+      <a href="#fertilizer" class="mobile-link page-nav-link" data-page="fertilizer">🌱 Fertilizer &amp; Leaf Scanner</a>
+      <a href="#impact" class="mobile-link page-nav-link" data-page="impact">🌍 Impact &amp; SDGs</a>
+      <a href="#about" class="mobile-link page-nav-link" data-page="about">👥 About Us</a>
+      <button type="button" class="mobile-link mobile-download-btn" id="openMobileDownloadBtn">📲 Download App (Win / Mac / Android / iOS)</button>
+      <button type="button" class="mobile-link mobile-settings-btn" id="openMobileSettingsBtn">⚙️ Settings &amp; Version</button>
+      <a href="#footer-pilot" class="mobile-link btn btn-primary btn-block page-nav-link" data-page="footer-pilot">🚀 Request District Pilot</a>
+    </nav>
+  </div>
+
+  <!-- MAIN APPLICATION CONTAINER (AUTOMATICALLY RESPONSIVE) -->
+  <main class="page-container">
+    
+    <!-- PAGE 1: HOME PAGE -->
+    <div id="home" class="page-view active">
+      <section class="hero-section">
+        <canvas id="liquidCanvas" class="hero-liquid-canvas"></canvas>
+        
+        <div class="section-container hero-container">
+          
+          <div class="hero-badge liquid-glow-badge">
+            <span class="sparkle-icon">🎙️</span> 
+            <span data-en="Powered by Agrofy AI Voice Assistant — Trained in Tamil & English Dialects" data-ta="அக்ரோஃபை AI தமிழ் & ஆங்கில குரல் வழிகாட்டி">Powered by Agrofy AI Voice Assistant — Trained in Tamil & English Dialects</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-en="Sell to the Right Market," data-ta="சரியான சந்தைக்கு விற்பனை செய்யுங்கள்,">Sell to the Right Market,</span><br>
+            <span class="gradient-text liquid-text-glow" data-en="Every Single Time." data-ta="ஒவ்வொரு முறையும் அதிக லாபம் பெறுங்கள்.">Every Single Time.</span>
+          </h1>
+
+          <div class="bilingual-tagline">
+            <p class="tag-ta">"சரியான சந்தை, என்றும் சிறந்த விலை! உங்கள் விளைபொருளுக்கு அதிக லாபம் தரும் மண்டியை உடனே கண்டறியுங்கள்."</p>
+            <p class="tag-en">Agrofy connects regional farmers directly with high-yield wholesale buyers across 30+ mandis using Agrofy AI Price Prediction.</p>
+          </div>
+
+          <!-- Live Price Ticker Card Mockup -->
+          <div class="hero-ticker-card liquid-glass-card">
+            <div class="ticker-card-header">
+              <div class="pulse-indicator">
+                <span class="red-dot"></span>
+                <strong data-en="Agrofy AI Prediction — Live Price Arbitrage Engine" data-ta="நேரலை சந்தை விலை ஒப்பீடு (அக்ரோஃபை AI கணிப்பு)">Agrofy AI Prediction — Live Price Arbitrage Engine</strong>
+              </div>
+              <span class="mandi-time" id="liveTickerTimestamp">Updated 2 mins ago (96.8% Confidence)</span>
+            </div>
+
+            <div class="ticker-grid-mock" id="heroTickerGrid">
+              <!-- Populated dynamically via script.js -->
+            </div>
+          </div>
+
+          <!-- 3-Step Visual Guide -->
+          <div class="hero-three-steps">
+            <h3 class="steps-heading" data-en="How Agrofy & Agrofy AI Voice Assistant Work in 3 Simple Steps" data-ta="அக்ரோஃபை & அக்ரோஃபை AI குரல் வழி வழிகாட்டி செயல்படும் 3 படிகள்">How Agrofy & Agrofy AI Voice Assistant Work in 3 Simple Steps</h3>
+            
+            <div class="steps-container">
+              <div class="step-card liquid-card">
+                <div class="step-num">01</div>
+                <div class="step-icon">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                </div>
+                <h4 data-en="1. Speak in Tamil or English" data-ta="1. தமிழ் அல்லது ஆங்கிலத்தில் பேசுங்கள்">1. Speak in Tamil or English</h4>
+                <p data-en="Tap Agrofy AI Voice Assistant in the bottom right corner and speak your crop or price question." data-ta="வலது கீழ் மூலையில் உள்ள அக்ரோஃபை AI குரல் உதவி பொத்தானை தொட்டு பேசுங்கள்.">Tap Agrofy AI Voice Assistant in the bottom right corner and speak your crop or price question.</p>
+              </div>
+
+              <div class="step-arrow liquid-pulse-arrow">➔</div>
+
+              <div class="step-card liquid-card">
+                <div class="step-num">02</div>
+                <div class="step-icon">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <h4 data-en="2. Instant Voice Response" data-ta="2. குரல் வழி பதிலைப் பெறுக">2. Instant Voice Response</h4>
+                <p data-en="Agrofy AI Voice Assistant speaks back predictions, weather forecasts & freight charges in Tamil/English audio." data-ta="அக்ரோஃபை AI குரல் உதவி தமிழ் & ஆங்கிலக் குரல் வழியில் சந்தை விலை & வானிலை தகவல்களை கூறும்.">Agrofy AI Voice Assistant speaks back predictions, weather forecasts & freight charges in Tamil/English audio.</p>
+              </div>
+
+              <div class="step-arrow liquid-pulse-arrow">➔</div>
+
+              <div class="step-card liquid-card">
+                <div class="step-num">03</div>
+                <div class="step-icon">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg>
+                </div>
+                <h4 data-en="3. Direct Sell & Get Paid" data-ta="3. நேரிடையாக விற்று பணம் பெறுக">3. Direct Sell & Get Paid</h4>
+                <p data-en="Connect with verified bulk buyers with instant escrow payout and doorstep pickup." data-ta="சரிபார்க்கப்பட்ட கொள்முதல் செய்பவர்களுக்கு விற்று உடனடி பணம் பெறுங்கள்.">Connect with verified bulk buyers with instant escrow payout and doorstep pickup.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero CTAs with Liquid Glossy Effect -->
+          <div class="hero-cta-group">
+            <button class="btn btn-primary btn-lg liquid-btn" id="openFarmerModalBtn">
+              <span class="btn-icon">🌾</span>
+              <span data-en="Find My Best Market (Farmer)" data-ta="என் விளைபொருளுக்கு சிறந்த சந்தை காண்க">Find My Best Market (Farmer)</span>
+            </button>
+            
+            <button class="btn btn-secondary btn-lg liquid-btn" id="openBuyerModalBtn">
+              <span class="btn-icon">🛒</span>
+              <span data-en="Source Bulk Produce (Buyer)" data-ta="மொத்தமாக கொள்முதல் செய்ய (Buyer)">Source Bulk Produce (Buyer)</span>
+            </button>
+
+            <button class="btn btn-emerald btn-lg liquid-btn" id="openDriverModalBtn">
+              <span class="btn-icon">🚚</span>
+              <span data-en="Join as Transport Partner" data-ta="போக்குவரத்து ஓட்டுநராக இணைய">Join as Transport Partner</span>
+            </button>
+
+            <a href="#live-map" class="btn btn-outline btn-lg liquid-btn page-nav-link" data-page="live-map">
+              <span class="btn-icon">🗺️</span>
+              <span data-en="Live Supply Chain Map" data-ta="நேரலை வரைபடம்">Live Supply Chain Map</span>
+            </a>
+          </div>
+
+          <!-- Quick Stats Banner -->
+          <div class="hero-quick-stats">
+            <div class="stat-pill liquid-glass">
+              <strong class="counter" data-target="30">30+</strong>
+              <span data-en="Mandi Markets Tracked" data-ta="கண்காணிக்கப்படும் மண்டிகள்">Mandi Markets Tracked</span>
+            </div>
+            <div class="stat-pill liquid-glass">
+              <strong class="counter" data-target="38">38%</strong>
+              <span data-en="Avg Income Boost" data-ta="சராசரி கூடுதல் வருமானம்">Avg Income Boost</span>
+            </div>
+            <div class="stat-pill liquid-glass">
+              <strong class="counter" data-target="1200">1,200+</strong>
+              <span data-en="Verified Transport Drivers" data-ta="இணைந்த ஓட்டுநர்கள்">Verified Transport Drivers</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE FOOTER NAVIGATION -->
+      <div class="page-footer-nav section-container">
+        <div></div>
+        <button class="next-section-btn page-nav-link" data-page="farmers">
+          <span>Go to Page 2: For Farmers</span>
+          <span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 2: FOR FARMERS PAGE -->
+    <div id="farmers" class="page-view">
+      <section class="farmers-section section-padding dark-section">
+        <div class="section-container">
+          
+          <div class="section-header">
+            <span class="section-tag liquid-glow-tag" data-en="Agrofy Farmer Network" data-ta="விவசாயிகளின் நண்பன்">Agrofy Farmer Network</span>
+            <h2 class="section-title text-light" data-en="Built for Every Farmer in Tamil Nadu" data-ta="தமிழ்நாட்டின் ஒவ்வொரு விவசாயிக்கும் ஏற்ற தளம்">Built for Every Farmer in Tamil Nadu</h2>
+            <p class="section-desc text-light-muted" data-en="No internet required. No complex tech skills needed. Simple 4-step flow powered by Agrofy AI Voice Assistant." data-ta="ஸ்மார்ட்போன் தேவையில்லை, இன்டர்நெட் தேவையில்லை. எளிய 4 படிகளில் அதிக லாபம்.">No internet required. No complex tech skills needed. Simple 4-step flow powered by Agrofy AI Voice Assistant.</p>
+          </div>
+
+          <!-- 4-Step Detailed Flow Grid -->
+          <div class="farmer-flow-grid">
+            <div class="flow-card liquid-dark-card">
+              <div class="flow-icon-wrap liquid-num">1</div>
+              <h3 data-en="1. Voice or SMS Listing" data-ta="1. குரல் பதிவு / SMS">1. Voice or SMS Listing</h3>
+              <p data-en="Call our toll-free Tamil helpline or send a simple SMS with crop details and estimated tonnage." data-ta="இலவச குரல் அழைப்பு எண் மூலம் அல்லது SMS மூலம் பயிர் விவரங்களை கூறுங்கள்.">Call our toll-free Tamil helpline or send a simple SMS with crop details and estimated tonnage.</p>
+              <span class="chip liquid-chip">Dial 1800-AGROFY</span>
+            </div>
+
+            <div class="flow-card liquid-dark-card">
+              <div class="flow-icon-wrap liquid-num">2</div>
+              <h3 data-en="2. Agrofy AI Prediction Engine" data-ta="2. அக்ரோஃபை AI கணிப்பு">2. Agrofy AI Prediction Engine</h3>
+              <p data-en="Agrofy AI compares nearby district mandis against Koyambedu, Dindigul & Madurai in seconds." data-ta="அக்ரோஃபை AI உங்கள் பகுதி மற்றும் அருகில் உள்ள மண்டிகளின் விலைகளை நொடியில் ஒப்பிடும்.">Agrofy AI compares nearby district mandis against Koyambedu, Dindigul & Madurai in seconds.</p>
+              <span class="chip liquid-chip">30+ Mandis Analyzed</span>
+            </div>
+
+            <div class="flow-card liquid-dark-card">
+              <div class="flow-icon-wrap liquid-num">3</div>
+              <h3 data-en="3. Lock Best Buyer" data-ta="3. அதிக விலை தரும் கொள்முதல்">3. Lock Best Buyer</h3>
+              <p data-en="Choose your preferred mandi price or get matched with verified wholesale buyers offering top rates." data-ta="அதிக விலை தரும் சரிபார்க்கப்பட்ட கொள்முதல் நிறுவனத்தை தேர்வு செய்யுங்கள்.">Choose your preferred mandi price or get matched with verified wholesale buyers offering top rates.</p>
+              <span class="chip liquid-chip">Zero Middlemen</span>
+            </div>
+
+            <div class="flow-card liquid-dark-card">
+              <div class="flow-icon-wrap liquid-num">4</div>
+              <h3 data-en="4. Farmgate Logistics & Payout" data-ta="4. தோட்டத்தில் சேகரிப்பு & பணம்">4. Farmgate Logistics & Payout</h3>
+              <p data-en="Pick-up arranged at your farmgate. Direct Bank Transfer (UPI/NEFT) upon weighment confirmation." data-ta="உங்கள் தோட்டத்திற்கே வாகனம் வரும். எடை போட்டவுடன் நேரடியாக வங்கி கணக்கில் பணம் சேரும்.">Pick-up arranged at your farmgate. Direct Bank Transfer (UPI/NEFT) upon weighment confirmation.</p>
+              <span class="chip liquid-chip">Instant Payment</span>
+            </div>
+          </div>
+
+          <!-- Tamil Voice & SMS Access Interactive Simulator -->
+          <div class="voice-simulator-container liquid-glass-card">
+            <div class="sim-header">
+              <div class="sim-title-group">
+                <span class="mic-badge liquid-gold-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg> AGROFY AI VOICE ASSISTANT</span>
+                <h3>"தம்பி, தக்காளி 100 கிலோ திண்டுக்கல்ல என்ன விலை?"</h3>
+                <p>Test how Agrofy AI Voice Assistant responds to real farmer dialect queries in real time with audio output.</p>
+              </div>
+              <button id="runVoiceSimBtn" class="btn btn-emerald liquid-btn">
+                <span class="sim-play-icon">🎙️</span>
+                <span data-en="Try Interactive Agrofy AI Voice Query" data-ta="தமிழ் குரல் சோதனையை இயக்குக">Try Interactive Agrofy AI Voice Query</span>
+              </button>
+            </div>
+
+            <div class="voice-wave-visualizer" id="voiceWaveVisualizer">
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            </div>
+
+            <div class="voice-response-box" id="voiceResponseBox">
+              <div class="chat-bubble farmer-bubble">
+                <strong>Farmer (குரல் பதிவு):</strong> "தம்பி, ஒட்டன்சத்திரம் & திண்டுக்கல்ல தக்காளி 500 கிலோ வச்சிருக்கேன், எங்க அதிக விலை கிடைக்கும்?"
+              </div>
+              <div class="chat-bubble ai-bubble" id="aiVoiceOutput">
+                <strong>Agrofy AI Voice Assistant:</strong> "வணக்கம் அய்யா! இன்று திண்டுக்கல் மண்டியில் தக்காளி ₹28/கிலோ. ஆனால் கோயம்பேடு மொத்த சந்தையில் ₹34/கிலோ. அக்ரோஃபை AI கணிப்பின்படி சனிக்கிழமை விலை ₹38 எட்டும். உங்கள் 500 கிலோவிற்கு ₹3,000-₹5,000 கூடுதல் லாபம் பெறலாம்!"
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE FOOTER NAVIGATION -->
+      <div class="page-footer-nav section-container">
+        <button class="btn btn-outline page-nav-link" data-page="home">← Prev: Home Overview</button>
+        <button class="next-section-btn dark-btn page-nav-link" data-page="farmer-storage">
+          <span>Go to Page 3: Farm Cold Storage</span>
+          <span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 3: FARM STORAGE PAGE -->
+    <div id="farmer-storage" class="page-view">
+      <section class="storage-section section-padding">
+        <div class="section-container">
+          
+          <div class="section-header">
+            <span class="section-tag liquid-glow-tag" data-en="Single Farmer Storage Console" data-ta="விவசாயி பண்ணை குளிர்பதன சேமிப்பு">Single Farmer Storage Console</span>
+            <h2 class="section-title" data-en="My Farm Micro-Cold Vault & Inventory Manager" data-ta="என் பண்ணை விளைபொருள் சேமிப்பு மற்றும் பாதுகாப்பு">My Farm Micro-Cold Vault & Inventory Manager</h2>
+            <p class="section-desc" data-en="Never distress-sell during market price dips. Store your harvest in Agrofy solar micro-cold chambers until Agrofy AI predicts peak rates." data-ta="சந்தை விலை குறையும்போது பயப்பட வேண்டாம்! குளிர்பதன கிடங்கில் சேமித்து அதிக விலைக்கு விற்கலாம்.">Never distress-sell during market price dips. Store your harvest in Agrofy solar micro-cold chambers until Agrofy AI predicts peak rates.</p>
+          </div>
+
+          <!-- Interactive Single Farmer Storage Console Card -->
+          <div class="storage-console-card glass-card">
+            <div class="storage-card-header">
+              <div class="farmer-profile-info">
+                <span class="farmer-avatar">🌾</span>
+                <div>
+                  <h4>Farmer Vault: A. Murugesan (ஒட்டன்சத்திரம், திண்டுக்கல்)</h4>
+                  <span class="vault-id">Cold Vault Slot #AGF-DIN-042 (Agrofy Aggregation Hub)</span>
+                </div>
+              </div>
+              <div class="vault-status-badge">
+                <span class="status-dot"></span> Active Storage (Temp +4°C)
+              </div>
+            </div>
+
+            <div class="storage-stats-grid">
+              <div class="storage-stat-box">
+                <span class="stat-title">Stored Produce</span>
+                <div class="stat-number">4.5 Tonnes</div>
+                <span class="stat-sub">Grade A Red Tomatoes</span>
+              </div>
+              <div class="storage-stat-box">
+                <span class="stat-title">Storage Duration</span>
+                <div class="stat-number">3 Days</div>
+                <span class="stat-sub">Shelf Life Ext: +12 Days</span>
+              </div>
+              <div class="storage-stat-box">
+                <span class="stat-title">Current Local Rate</span>
+                <div class="stat-number red-text">₹19 / kg</div>
+                <span class="stat-sub">Local Dindigul Mandi</span>
+              </div>
+              <div class="storage-stat-box highlight">
+                <span class="stat-title">Agrofy AI Peak Prediction</span>
+                <div class="stat-number blue-text">₹38 / kg</div>
+                <span class="stat-sub">Predicted Release: Saturday</span>
+              </div>
+            </div>
+
+            <!-- Climate Control & Release Bar -->
+            <div class="storage-control-bar">
+              <div class="climate-readings">
+                <span>🌡️ Temperature: <strong>4.2 °C</strong></span>
+                <span>💧 Humidity: <strong>88%</strong></span>
+                <span>🧠 Agrofy AI Recommendation: <strong>Hold Stock 2 More Days (+₹27,000 Surplus)</strong></span>
+              </div>
+              <button class="btn btn-emerald liquid-btn" id="releaseStockBtn">
+                <span>🚀 Release Harvest & Book Dispatch</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE FOOTER NAVIGATION -->
+      <div class="page-footer-nav section-container">
+        <button class="btn btn-outline page-nav-link" data-page="farmers">← Prev: For Farmers</button>
+        <button class="next-section-btn page-nav-link" data-page="buyers">
+          <span>Go to Page 4: Wholesale Buyers</span>
+          <span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 4: FOR BUYERS PAGE -->
+    <div id="buyers" class="page-view">
+      <section class="buyers-section section-padding liquid-bg-alt">
+        <div class="section-container">
+          
+          <div class="section-header">
+            <span class="section-tag liquid-glow-tag" data-en="For Wholesale & Institutional Buyers" data-ta="மொத்தக் கொள்முதல் செய்வோருக்கு">For Wholesale & Institutional Buyers</span>
+            <h2 class="section-title" data-en="Direct Farm Sourcing Without Supply Chain Friction" data-ta="இடைத்தரகர்கள் இன்றி நேரடியாக பண்ணைகளில் இருந்து கொள்முதல்">Direct Farm Sourcing Without Supply Chain Friction</h2>
+            <p class="section-desc" data-en="Supermarkets, Hotel Chains, Food Processors & Exporters — access verified farm-level supply with Agrofy AI quality grading and cold-chain transparency." data-ta="சூப்பர் மார்க்கெட்டுகள், ஹோட்டல்கள், ஏற்றுமதியாளர்களுக்கு தரமான வேளாண் பொருட்கள் நேரடியாக.">Supermarkets, Hotel Chains, Food Processors & Exporters — access verified farm-level supply with Agrofy AI quality grading and cold-chain transparency.</p>
+          </div>
+
+          <!-- Buyer Segments Grid -->
+          <div class="buyer-types-grid">
+            <div class="buyer-type-card liquid-card">
+              <div class="buyer-icon">🏪</div>
+              <h4 data-en="Retailers & Supermarkets" data-ta="சில்லறை வர்த்தகம் & சூப்பர் மார்க்கெட்">Retailers & Supermarkets</h4>
+              <p data-en="Consistent Grade-A supply with scheduled morning delivery slots directly to your distribution centers." data-ta="தினசரி காலை நேரத்திற்குள் தரமான விளைபொருட்கள் நேரடியாக உங்கள் விநியோக மையத்திற்கு.">Consistent Grade-A supply with scheduled morning delivery slots directly to your distribution centers.</p>
+            </div>
+
+            <div class="buyer-type-card liquid-card">
+              <div class="buyer-icon">🏨</div>
+              <h4 data-en="Hotels & Caterers" data-ta="ஹோட்டல்கள் & கேட்டரிங்">Hotels & Caterers</h4>
+              <p data-en="Standardized quality, predictable weekly pricing contracts, and bulk ordering flexibility." data-ta="நிலையான தரம், வாராந்திர ஒப்பந்த விலை மற்றும் மொத்த ஆர்டர் வசதிகள்.">Standardized quality, predictable weekly pricing contracts, and bulk ordering flexibility.</p>
+            </div>
+
+            <div class="buyer-type-card liquid-card">
+              <div class="buyer-icon">🚢</div>
+              <h4 data-en="Exporters & Processors" data-ta="ஏற்றுமதியாளர்கள் & தொழிற்சாலை">Exporters & Processors</h4>
+              <p data-en="Traceable origin batch certification, pesticide compliance checks, and large volume farm aggregation." data-ta="நச்சுத்தன்மையற்ற சோதனை சான்றிதழ், அதிக அளவு மொத்த சேகரிப்பு வசதி.">Traceable origin batch certification, pesticide compliance checks, and large volume farm aggregation.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Bulk Sourcing Dashboard Preview -->
+          <div class="buyer-dashboard-mockup liquid-console">
+            <div class="mockup-header">
+              <div class="mockup-dots">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              </div>
+              <div class="mockup-title">Agrofy Buyer Sourcing Console (Agrofy AI Verified)</div>
+              <div class="mockup-badge liquid-pulse-badge">VERIFIED AGROFY SUPPLY</div>
+            </div>
+
+            <div class="dashboard-body">
+              <!-- Sidebar Navigation -->
+              <div class="dash-sidebar">
+                <div class="dash-menu-item active" data-tab="batches">📦 Available Batches</div>
+                <div class="dash-menu-item" data-tab="shipments">🚚 Active Shipments</div>
+                <div class="dash-menu-item" data-tab="escrow">📑 Escrow Contracts</div>
+                <div class="dash-menu-item" data-tab="price-index">📊 Agrofy AI Price Index</div>
+              </div>
+
+              <!-- Dashboard Main Content Area -->
+              <div class="dash-main">
+                <div class="dash-controls">
+                  <div class="filter-group">
+                    <label for="cropSelect">Select Crop:</label>
+                    <select id="cropSelect" class="form-select-sm">
+                      <option value="all" selected>All Verified Crops</option>
+                      <option value="tomato">Tomato (Grade A Red)</option>
+                      <option value="onion">Shallots / Small Onion</option>
+                      <option value="banana">Grand Naine Banana</option>
+                      <option value="chili">Guntur Red Chili</option>
+                    </select>
+                  </div>
+                  <div class="filter-group">
+                    <label for="regionSelect">Harvest District:</label>
+                    <select id="regionSelect" class="form-select-sm">
+                      <option value="all" selected>All TN Districts</option>
+                      <option value="dindigul">Dindigul / Ottanchatram</option>
+                      <option value="perambalur">Perambalur</option>
+                      <option value="trichy">Trichy Delta</option>
+                      <option value="ramanathapuram">Ramanathapuram</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-emerald btn-sm liquid-btn-sm" id="postSourcingReqBtn">+ Post Custom Requirement</button>
+                </div>
+
+                <!-- Interactive Batches List Table -->
+                <div class="dash-table-wrap">
+                  <table class="dash-table">
+                    <thead>
+                      <tr>
+                        <th>Batch ID</th>
+                        <th>Produce</th>
+                        <th>District</th>
+                        <th>Available Volume</th>
+                        <th>Farmgate Price</th>
+                        <th id="buyerCol6Header">Quality Score</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="buyerDashTableBody">
+                      <!-- Populated dynamically via script.js -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="dash-footer-summary">
+                  <span>Total Active Harvest Volume: <strong id="totalVolumeLabel">42.5 Tonnes</strong></span>
+                  <span>Avg Cost Saving vs Middlemen: <strong class="blue-text">18.4%</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE FOOTER NAVIGATION -->
+      <div class="page-footer-nav section-container">
+        <button class="btn btn-outline page-nav-link" data-page="farmer-storage">← Prev: Farm Storage</button>
+        <button class="next-section-btn page-nav-link" data-page="logistics">
+          <span>Go to Page 5: Transport & Charges</span>
+          <span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 5: TRANSPORTATION & LOGISTICS PAGE -->
+    <div id="logistics" class="page-view">
+      <section class="logistics-section section-padding dark-section">
+        <div class="section-container">
+          
+          <div class="section-header">
+            <span class="section-tag liquid-glow-tag" data-en="Agrofy Logistics & Transport Charges" data-ta="வேளாண் போக்குவரத்து & கட்டண விவரங்கள்">Agrofy Logistics & Transport Charges</span>
+            <h2 class="section-title text-light" data-en="Transparent Farmgate Delivery Manifest & Agrofy AI Freight Rate" data-ta="தோட்டத்து சேகரிப்பு, சுமை எடை & போக்குவரத்து கட்டண விவரங்கள்">Transparent Farmgate Delivery Manifest & Agrofy AI Freight Rate</h2>
+            <p class="section-desc text-light-muted" data-en="Real-time breakdown of collection origins, crop payload specs, delivery destinations, and itemized transport charges calculated by Agrofy AI." data-ta="சேகரிக்கப்பட்ட இடம், சுமையின் எடை, இலக்கு சந்தை மற்றும் துல்லியமான போக்குவரத்து கட்டணம்.">Real-time breakdown of collection origins, crop payload specs, delivery destinations, and itemized transport charges calculated by Agrofy AI.</p>
+          </div>
+
+          <!-- DETAILED DISPATCH MANIFEST CARD -->
+          <div class="driver-console-card glass-card">
+            <div class="driver-header">
+              <div class="driver-profile">
+                <span class="driver-avatar">🚚</span>
+                <div>
+                  <h4>Agrofy Active Freight Dispatch #TRP-8802</h4>
+                  <span class="vehicle-info">Vehicle: Eicher 14-ft Cold Reefer (TN-57-AB-4092) | Driver: S. Karuppasamy</span>
+                </div>
+              </div>
+              <div class="driver-earnings-pill">
+                <span>Agrofy AI Calculated Transport Charge</span>
+                <strong id="manifestTotalCharge">₹ 4,250 (UPI Escrow Settled)</strong>
+              </div>
+            </div>
+
+            <!-- 4-COLUMN COMPREHENSIVE DISPATCH DETAILS GRID -->
+            <div class="manifest-details-grid">
+              
+              <!-- 1. COLLECTION ORIGIN LOCATION DETAILS -->
+              <div class="manifest-block">
+                <div class="block-title">
+                  <span class="block-icon">📍</span>
+                  <h5>1. Collection Origin (எங்கிருந்து சேகரிப்பு)</h5>
+                </div>
+                <ul class="manifest-list">
+                  <li><strong>Farm Owner:</strong> A. Murugesan (+91 94431 88204)</li>
+                  <li><strong>District / Village:</strong> Ottanchatram, Dindigul, Tamil Nadu</li>
+                  <li><strong>Landmark Address:</strong> Survey No. 142/3, Palani Main Road</li>
+                  <li><strong>GPS Geo-Pin:</strong> <code>10.4851° N, 77.7471° E</code></li>
+                  <li><strong>Pickup Scheduled:</strong> Today 07:30 AM (Farmgate Gate 2)</li>
+                  <li><strong>Access Route Note:</strong> 14-ft Truck All-Weather Lane Available</li>
+                </ul>
+              </div>
+
+              <!-- 2. PAYLOAD SPECIFICATIONS DETAILS -->
+              <div class="manifest-block">
+                <div class="block-title">
+                  <span class="block-icon">📦</span>
+                  <h5>2. Payload Specifications (சுமை விவரங்கள்)</h5>
+                </div>
+                <ul class="manifest-list">
+                  <li><strong>Crop Type:</strong> Grade A Red Tomato (Shivam Hybrid)</li>
+                  <li><strong>Net Payload Weight:</strong> <span class="badge badge-success">4,500 kg (4.5 Tonnes)</span></li>
+                  <li><strong>Packaging Units:</strong> 180 Stackable Ventilated Crates</li>
+                  <li><strong>Target Reefer Temp:</strong> +4.2 °C (Active Solar Cooling)</li>
+                  <li><strong>Quality Grading:</strong> 98% Export Grade A (Agrofy AI Screened)</li>
+                  <li><strong>Declared Cargo Value:</strong> ₹ 1,26,000 (Agri Insured)</li>
+                </ul>
+              </div>
+
+              <!-- 3. DELIVERY DESTINATION DETAILS -->
+              <div class="manifest-block">
+                <div class="block-title">
+                  <span class="block-icon">🏁</span>
+                  <h5>3. Delivery Destination (சேருமிடம்)</h5>
+                </div>
+                <ul class="manifest-list">
+                  <li><strong>Buyer Firm:</strong> FreshPicks Procurement Center</li>
+                  <li><strong>Contact Manager:</strong> Rajesh Kumar (+91 98401 22910)</li>
+                  <li><strong>Destination Address:</strong> Gate 4, Koyambedu Wholesale Market</li>
+                  <li><strong>City / Region:</strong> Chennai Metro, Tamil Nadu - 600092</li>
+                  <li><strong>Total Transit Route:</strong> 395 km via NH-44 Highway</li>
+                  <li><strong>ETA Delivery:</strong> Today 02:00 PM</li>
+                </ul>
+              </div>
+
+              <!-- 4. ITEMIZED TRANSPORTATION CHARGES BREAKDOWN -->
+              <div class="manifest-block highlight-cost">
+                <div class="block-title">
+                  <span class="block-icon">🧾</span>
+                  <h5>4. Agrofy AI Itemized Transport Charges</h5>
+                </div>
+                <div class="charge-receipt-table">
+                  <div class="charge-row">
+                    <span>Base Freight (395 km @ ₹9.5/km):</span>
+                    <strong>₹ 3,752.50</strong>
+                  </div>
+                  <div class="charge-row">
+                    <span>Reefer Cold-Chain Fee (+4°C):</span>
+                    <strong>₹ 250.00</strong>
+                  </div>
+                  <div class="charge-row">
+                    <span>Farmgate Helper Loading Fee:</span>
+                    <strong>₹ 100.00</strong>
+                  </div>
+                  <div class="charge-row">
+                    <span>NH Toll & GPS Tracking Fee:</span>
+                    <strong>₹ 147.50</strong>
+                  </div>
+                  <div class="charge-row total-row">
+                    <span>Total Net Transport Charge:</span>
+                    <strong class="green-text">₹ 4,250.00</strong>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Active Pick-up Verification & Driver Action Bar -->
+            <div class="driver-actions-row margin-top-lg">
+              <span>Farmgate Verification OTP: <strong class="otp-tag">4928</strong></span>
+              <div class="btn-group-row">
+                <button class="btn btn-emerald btn-sm liquid-btn-sm" id="confirmPickupBtn">Verify OTP & Release Payout (₹4,250)</button>
+                <a href="#live-map" class="btn btn-primary btn-sm liquid-btn-sm page-nav-link" data-page="live-map">🗺️ Open Live GPS Tracking Map</a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- INTERACTIVE FREIGHT & TRANSPORTATION CHARGE CALCULATOR -->
+          <div class="freight-calculator-card liquid-glass-card">
+            <div class="calc-header-title">
+              <span class="badge badge-accent liquid-gold-badge">POWERED BY AGROFY AI FREIGHT ENGINE</span>
+              <h3>Agrofy AI Instant Transport Charge Calculator</h3>
+              <p>Select your farm pickup district, delivery destination mandi, crop payload tonnage, and truck type. Agrofy AI calculates exact freight rates and optimal transport timings.</p>
+            </div>
+
+            <div class="freight-calc-grid">
+              
+              <!-- Input Controls Column -->
+              <div class="calc-controls-col">
+                <div class="form-group">
+                  <label for="pickupDistrictSelect">Select Pickup Origin District (சேகரிக்கும் மாவட்டம்):</label>
+                  <select id="pickupDistrictSelect" class="form-select">
+                    <option value="dindigul" selected>Dindigul / Ottanchatram (395 km to Chennai)</option>
+                    <option value="thanjavur">Thanjavur Delta (340 km to Chennai)</option>
+                    <option value="salem">Salem / Krishnagiri (310 km to Chennai)</option>
+                    <option value="erode">Erode / Perundurai (410 km to Chennai)</option>
+                    <option value="madurai">Madurai / Trichy (460 km to Chennai)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="destinationMandiSelect">Select Delivery Destination Mandi (இலக்கு சந்தை):</label>
+                  <select id="destinationMandiSelect" class="form-select">
+                    <option value="chennai" selected>Koyambedu Wholesale Mandi (Chennai)</option>
+                    <option value="madurai">Madurai Central Agricultural Market</option>
+                    <option value="coimbatore">Coimbatore MGR Wholesale Market</option>
+                    <option value="trichy">Trichy Central Gandhi Market</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group flex-1">
+                    <label for="vehicleTypeSelect">Vehicle Type (வாகன வகை):</label>
+                    <select id="vehicleTypeSelect" class="form-select">
+                      <option value="reefer14">14-ft Cold Reefer Van (Up to 5 Tonnes)</option>
+                      <option value="bolero">1-Tonne Pickup Bolero (Up to 1.2 Tonnes)</option>
+                      <option value="truck6">6-Wheeler Commercial Truck (Up to 10 Tonnes)</option>
+                    </select>
+                  </div>
+                  <div class="form-group flex-1">
+                    <label for="payloadTonnageInput">Crop Weight (Tonnes):</label>
+                    <input type="number" id="payloadTonnageInput" value="4.5" min="0.5" max="25" step="0.5">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Output Estimated Charges Receipt Card Column -->
+              <div class="calc-receipt-col">
+                <div class="receipt-box liquid-dark-card">
+                  <h4>Agrofy AI Estimated Freight Receipt</h4>
+                  <div class="receipt-divider"></div>
+                  
+                  <div class="receipt-line">
+                    <span>Route Distance:</span>
+                    <strong id="calcDistanceLabel">395 km</strong>
+                  </div>
+                  <div class="receipt-line">
+                    <span>Base Freight Rate:</span>
+                    <strong id="calcBaseFreightLabel">₹ 3,752.50</strong>
+                  </div>
+                  <div class="receipt-line">
+                    <span>Cold-Chain Protection Fee:</span>
+                    <strong id="calcColdFeeLabel">₹ 350.00</strong>
+                  </div>
+                  <div class="receipt-line">
+                    <span>Loading & Toll Charges:</span>
+                    <strong id="calcTollFeeLabel">₹ 347.50</strong>
+                  </div>
+                  
+                  <div class="receipt-divider"></div>
+                  
+                  <div class="receipt-total-line">
+                    <span>Agrofy AI Net Transport Charge:</span>
+                    <strong class="gradient-text" id="calcTotalChargeLabel">₹ 4,250.00</strong>
+                  </div>
+
+                  <button class="btn btn-emerald btn-block liquid-btn margin-top-md" id="bookTransportVehicleBtn">
+                    <span>🚚 Book Transport Vehicle Now</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- DRIVER CTA BANNER -->
+          <div class="logistics-cta-banner margin-top-xl">
+            <div class="banner-text">
+              <h3>Own a truck or reefer vehicle in Tamil Nadu?</h3>
+              <p>Earn steady monthly income with zero return-trip empty runs on Agrofy.</p>
+            </div>
+            <button class="btn btn-emerald btn-lg liquid-btn" id="registerDriverBtn">Register as a Transport Driver</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE FOOTER NAVIGATION -->
+      <div class="page-footer-nav section-container">
+        <button class="btn btn-outline page-nav-link" data-page="buyers">← Prev: Wholesale Buyers</button>
+        <button class="next-section-btn dark-btn page-nav-link" data-page="live-map">
+          <span>Go to Page 6: Live GPS Map</span>
+          <span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- NEW PAGE 6: LIVE GPS TRACKING MAP PAGE -->
+    <div id="live-map" class="page-view">
+      <section class="map-page-section section-padding">
+        <div class="section-container">
+          
+          <div class="section-header">
+            <span class="section-tag liquid-glow-tag" data-en="Live Supply Chain Map" data-ta="நேரலை இருப்பிட கண்காணிப்பு வரைபடம்">Live Supply Chain Map</span>
+            <h2 class="section-title" data-en="Real-Time Location Tracking: Farmer, Driver & Buyer" data-ta="விவசாயி, ஓட்டுநர் மற்றும் கொள்முதல் செய்வோர் நேரலை இருப்பிடம்">Real-Time Location Tracking: Farmer, Driver & Buyer</h2>
+            <p class="section-desc" data-en="Interactive map tracking the active harvest collection origin, in-transit cold-reefer truck GPS position, and destination wholesale mandi in real time." data-ta="விளைபொருள் சேகரிக்கும் தோட்டம், பயணிக்கும் வாகனம் மற்றும் சேருமிடம் ஆகியவற்றின் நேரலை கண்காணிப்பு வரைபடம்.">Interactive map tracking the active harvest collection origin, in-transit cold-reefer truck GPS position, and destination wholesale mandi in real time.</p>
+          </div>
+
+          <!-- Live Tracking Filter Bar -->
+          <div class="map-filter-bar liquid-glass-card margin-bottom-lg">
+            <div class="filter-pills-row">
+              <button class="map-filter-btn active" data-filter="all">📍 All Locations</button>
+              <button class="map-filter-btn" data-filter="farmer">🌾 Farmer (Collection Origin)</button>
+              <button class="map-filter-btn" data-filter="driver">🚚 Driver (In-Transit Reefer)</button>
+              <button class="map-filter-btn" data-filter="buyer">🛒 Buyer (Destination Mandi)</button>
+              <button class="map-filter-btn" data-filter="vault">❄️ Cold Storage Hubs</button>
+            </div>
+            <div class="live-status-pill">
+              <span class="pulse-dot"></span> LIVE TELEMETRY ACTIVE (GPS Sync 10s)
+            </div>
+          </div>
+
+          <!-- INTERACTIVE MAP & TELEMETRY DASHBOARD GRID -->
+          <div class="map-dashboard-grid">
+            
+            <!-- Map Viewport Container -->
+            <div class="map-viewport-wrapper liquid-glass-card">
+              <div id="leafletSupplyChainMap" class="leaflet-map-viewport"></div>
+              <div class="map-overlay-badge">
+                <span>🛣️ Active Corridor: <strong>NH-44 Highway (Dindigul ➔ Trichy ➔ Chennai)</strong></span>
+              </div>
+            </div>
+
+            <!-- Telemetry & Active Shipment Controls Side Panel -->
+            <div class="map-telemetry-panel liquid-glass-card">
+              <div class="panel-header">
+                <div class="shipment-id-badge">
+                  <span class="live-dot"></span>
+                  <h4>Shipment #TRP-8802</h4>
+                </div>
+                <span class="status-chip blue">IN TRANSIT</span>
+              </div>
+
+              <div class="telemetry-box liquid-dark-card margin-top-md">
+                <div class="t-row">
+                  <span>Cargo Produce:</span>
+                  <strong>4.5 Tonnes Grade A Tomato</strong>
+                </div>
+                <div class="t-row">
+                  <span>Reefer Cold Temp:</span>
+                  <strong class="green-text">+4.2 °C (Optimal)</strong>
+                </div>
+                <div class="t-row">
+                  <span>Current Speed:</span>
+                  <strong id="telemetrySpeed">68 km/h</strong>
+                </div>
+                <div class="t-row">
+                  <span>Distance Covered:</span>
+                  <strong id="telemetryDistance">215 km / 395 km (54%)</strong>
+                </div>
+                <div class="t-row">
+                  <span>ETA Destination:</span>
+                  <strong class="gold-text" id="telemetryETA">2 Hours 15 Mins</strong>
+                </div>
+              </div>
+
+              <!-- Active Stakeholders Locations Summary Cards -->
+              <div class="stakeholder-cards-list margin-top-md">
+                
+                <!-- Farmer Card -->
+                <div class="stakeholder-card farmer-card" id="cardFarmer">
+                  <div class="s-icon">🌾</div>
+                  <div class="s-info">
+                    <h5>Farmer Origin: A. Murugesan</h5>
+                    <p>Palani Main Road, Ottanchatram, Dindigul</p>
+                    <span class="s-gps">GPS: 10.4851° N, 77.7471° E</span>
+                  </div>
+                  <button class="btn btn-outline btn-sm" onclick="focusMapLocation(10.4851, 77.7471, 13)">Focus</button>
+                </div>
+
+                <!-- Driver Card -->
+                <div class="stakeholder-card driver-card" id="cardDriver">
+                  <div class="s-icon">🚚</div>
+                  <div class="s-info">
+                    <h5>Driver: S. Karuppasamy</h5>
+                    <p>14-ft Reefer Truck (TN-57-AB-4092)</p>
+                    <span class="s-gps" id="driverGpsText">GPS: 11.1271° N, 78.6569° E (Trichy Bypass)</span>
+                  </div>
+                  <button class="btn btn-emerald btn-sm" onclick="focusMapLocation(11.1271, 78.6569, 12)">Focus</button>
+                </div>
+
+                <!-- Buyer Card -->
+                <div class="stakeholder-card buyer-card" id="cardBuyer">
+                  <div class="s-icon">🛒</div>
+                  <div class="s-info">
+                    <h5>Buyer Mandi: FreshPicks</h5>
+                    <p>Gate 4, Koyambedu Wholesale Market, Chennai</p>
+                    <span class="s-gps">GPS: 13.0732° N, 80.1932° E</span>
+                  </div>
+                  <button class="btn btn-outline btn-sm" onclick="focusMapLocation(13.0732, 80.1932, 13)">Focus</button>
+                </div>
+
+              </div>
+
+              <!-- Interactive Controls Buttons -->
+              <div class="map-controls-group margin-top-md">
+                <button class="btn btn-emerald btn-block liquid-btn" id="simulateTruckMoveBtn">
+                  <span>🚗 Simulate Live Driver Truck Movement</span>
+                </button>
+                <div class="call-buttons-row margin-top-sm">
+                  <button class="btn btn-secondary btn-sm flex-1" onclick="showToast('📞 Calling Driver S. Karuppasamy (+91 97892 11045)...')">📞 Call Driver</button>
+                  <button class="btn btn-secondary btn-sm flex-1" onclick="showToast('📞 Calling Buyer Manager Rajesh Kumar (+91 98401 22910)...')">📞 Call Buyer</button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE FOOTER NAVIGATION -->
+      <div class="page-footer-nav section-container">
+        <button class="btn btn-outline page-nav-link" data-page="logistics">← Prev: Transport & Charges</button>
+        <button class="next-section-btn dark-btn page-nav-link" data-page="market-insights">
+          <span>Go to Page 7: Agrofy AI Prediction</span>
+          <span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 7: AGROFY AI PREDICTION PAGE -->
+    <div id="market-insights" class="page-view">
+      <section class="insights-section section-padding">
+        <div class="section-container">
+          
+          <div class="section-header">
+            <span class="section-tag liquid-glow-tag" data-en="Agrofy AI Analytics Engine" data-ta="அக்ரோஃபை AI சந்தை கணிப்பு பொறி">Agrofy AI Analytics Engine</span>
+            <h2 class="section-title" data-en="Live Mandi Price & Demand Forecasting Matrix" data-ta="மண்டி விலை & தேவை முன்கணிப்பு பட்டியல்">Live Mandi Price & Demand Forecasting Matrix</h2>
+            <p class="section-desc" data-en="Real-time predictions powered by Agrofy AI. Compare current mandi prices vs 7-day predicted peak rates for maximum profit." data-ta="அக்ரோஃபை AI மூலம் 7-நாள் சந்தை விலை மாற்றங்களை கணித்து அதிக லாபம் பெறுங்கள்.">Real-time predictions powered by Agrofy AI. Compare current mandi prices vs 7-day predicted peak rates for maximum profit.</p>
+          </div>
+
+          <!-- AGROFY AI PREDICTION INTERACTIVE CONSOLE WIDGET -->
+          <div class="claude-prediction-card liquid-glass-card">
+            <div class="claude-card-header">
+              <div class="claude-brand-badge">
+                <span class="brain-sparkle">🧠</span>
+                <div>
+                  <h4>Agrofy AI Prediction Console</h4>
+                  <p>Real-time prediction confidence score: <strong class="blue-text" id="claudeConfidenceScore">96.8% Accuracy</strong></p>
+                </div>
+              </div>
+              <span class="badge badge-accent liquid-gold-badge">LIVE AGROFY AI MODEL v4.5</span>
+            </div>
+
+            <div class="claude-calc-grid">
+              <div class="claude-input-block">
+                <div class="form-group">
+                  <label for="predictCropSelect">Select Crop to Predict (பயிர் தேர்வு):</label>
+                  <select id="predictCropSelect" class="form-select">
+                    <option value="Tomato">Tomato / தக்காளி (Dindigul Harvest)</option>
+                    <option value="Shallots">Shallots / சின்ன வெங்காயம் (Perambalur Harvest)</option>
+                    <option value="Paddy">Paddy / நெல் (Thanjavur Delta)</option>
+                    <option value="Banana">Grand Naine Banana / வாழை (Trichy)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="predictStorageDays">Micro-Cold Storage Hold Duration (சேமிப்பு நாட்கள்):</label>
+                  <select id="predictStorageDays" class="form-select">
+                    <option value="0">Sell Immediately Today (0 Days Storage)</option>
+                    <option value="2" selected>Hold 2 Days in Cold Vault (Recommended)</option>
+                    <option value="5">Hold 5 Days in Cold Vault</option>
+                    <option value="7">Hold 7 Days in Cold Vault</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Agrofy AI Output Prediction Results Box -->
+              <div class="claude-output-block">
+                <div class="prediction-results-box liquid-dark-card">
+                  <div class="pred-header">
+                    <span>Agrofy AI Forecast Result for <strong id="predCropNameLabel">Tomato</strong></span>
+                    <span class="pred-status-tag">OPTIMAL SELL WINDOW</span>
+                  </div>
+
+                  <div class="pred-metrics-row">
+                    <div class="pred-box">
+                      <span class="p-sub">Today Local Rate</span>
+                      <div class="p-val red-text" id="predTodayRate">₹19.00 / kg</div>
+                    </div>
+                    <div class="pred-box">
+                      <span class="p-sub">Metro Target Rate</span>
+                      <div class="p-val blue-text" id="predMetroRate">₹28.00 / kg</div>
+                    </div>
+                    <div class="pred-box highlight-pred">
+                      <span class="p-sub">Agrofy AI Predicted Peak</span>
+                      <div class="p-val green-text" id="predPeakRate">₹38.50 / kg</div>
+                    </div>
+                  </div>
+
+                  <div class="claude-recommendation-banner" id="claudeRecommendationText">
+                    💡 <strong>Agrofy AI Advice:</strong> Hold stock in Cold Vault for 2 Days. Predicted price surge +37.5% at Koyambedu Wholesale Market due to weekend demand spikes!
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table Filters & Search Controls -->
+          <div class="insights-filter-bar margin-top-xl">
+            <div class="search-input-wrap liquid-search">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="mandiSearchInput" placeholder="Search by crop (e.g. Tomato, Onion, நெல்)...">
+            </div>
+
+            <div class="filter-pills" id="cropFilterPills">
+              <button class="pill-btn active liquid-pill" data-crop="all">All Crops</button>
+              <button class="pill-btn liquid-pill" data-crop="Tomato">Tomato</button>
+              <button class="pill-btn liquid-pill" data-crop="Shallots">Shallots</button>
+              <button class="pill-btn liquid-pill" data-crop="Paddy">Paddy</button>
+              <button class="pill-btn liquid-pill" data-crop="Banana">Banana</button>
+              <button class="pill-btn liquid-pill" data-crop="Chili">Chili</button>
+            </div>
+          </div>
+
+          <!-- Live Price Comparison Table -->
+          <div class="insights-table-card liquid-glass-card">
+            <div class="table-responsive">
+              <table class="insights-table">
+                <thead>
+                  <tr>
+                    <th>Crop (பயிர்)</th>
+                    <th>Origin District (உற்பத்தி மாவட்டம்)</th>
+                    <th>Local Rate</th>
+                    <th>Koyambedu Metro Rate</th>
+                    <th>Agrofy AI Predicted Spread</th>
+                    <th>Trend (7-Day Forecast)</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="insightsTableBody">
+                  <tr><td><strong>Onion Big (பெரிய வெங்காயம்)</strong></td><td>Perambalur</td><td><strong style="color: #34D399;">₹34 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹37 - 44 / 1kg</strong></td><td><span class="badge badge-success">+₹10.0 / 1kg (+29%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Onion Small (சின்ன வெங்காயம்)</strong></td><td>Dindigul</td><td><strong style="color: #34D399;">₹62 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹68 - 81 / 1kg</strong></td><td><span class="badge badge-success">+₹19.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Tomato (தக்காளி)</strong></td><td>Ottanchatram</td><td><strong style="color: #34D399;">₹20 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹22 - 26 / 1kg</strong></td><td><span class="badge badge-success">+₹6.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Green Chilli (பச்சை மிளகாய்)</strong></td><td>Ramanathapuram</td><td><strong style="color: #34D399;">₹59 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹65 - 77 / 1kg</strong></td><td><span class="badge badge-success">+₹18.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Beetroot (பீட்ரூட்)</strong></td><td>Nilgiris (Ooty)</td><td><strong style="color: #34D399;">₹41 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹45 - 53 / 1kg</strong></td><td><span class="badge badge-success">+₹12.0 / 1kg (+29%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Potato (உருளைக்கிழங்கு)</strong></td><td>Nilgiris (Ooty)</td><td><strong style="color: #34D399;">₹23 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹25 - 30 / 1kg</strong></td><td><span class="badge badge-success">+₹7.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Raw Banana (Plantain) (வாழைக்காய்)</strong></td><td>Trichy</td><td><strong style="color: #34D399;">₹10 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹11 - 13 / 1kg</strong></td><td><span class="badge badge-success">+₹3.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Amaranth Leaves (சிறு கீரை)</strong></td><td>Hosur</td><td><strong style="color: #34D399;">₹9 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹10 - 12 / 1kg</strong></td><td><span class="badge badge-success">+₹3.0 / 1kg (+33%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Amla (நெல்லிக்காய்)</strong></td><td>Dindigul</td><td><strong style="color: #34D399;">₹80 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹88 - 104 / 1kg</strong></td><td><span class="badge badge-success">+₹24.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Ash gourd (சாம்பல் பூசணிக்காய்)</strong></td><td>Coimbatore</td><td><strong style="color: #34D399;">₹17 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹19 - 22 / 1kg</strong></td><td><span class="badge badge-success">+₹5.0 / 1kg (+29%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Baby Corn (சிறிய மக்காச்சோளம்)</strong></td><td>Salem</td><td><strong style="color: #34D399;">₹40 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹44 - 52 / 1kg</strong></td><td><span class="badge badge-success">+₹12.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Banana Flower (வாழைப்பூ)</strong></td><td>Trichy</td><td><strong style="color: #34D399;">₹18 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹20 - 23 / 1kg</strong></td><td><span class="badge badge-success">+₹5.0 / 1kg (+28%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Capsicum (குடைமிளகாய்)</strong></td><td>Hosur</td><td><strong style="color: #34D399;">₹52 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹57 - 68 / 1kg</strong></td><td><span class="badge badge-success">+₹16.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Bitter Gourd (பாகற்காய்)</strong></td><td>Madurai</td><td><strong style="color: #34D399;">₹44 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹48 - 57 / 1kg</strong></td><td><span class="badge badge-success">+₹13.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Bottle Gourd (சுரைக்காய்)</strong></td><td>Dindigul</td><td><strong style="color: #34D399;">₹28 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹31 - 36 / 1kg</strong></td><td><span class="badge badge-success">+₹8.0 / 1kg (+29%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Butter Beans (பட்டர் பீன்ஸ்)</strong></td><td>Nilgiris (Ooty)</td><td><strong style="color: #34D399;">₹47 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹52 - 61 / 1kg</strong></td><td><span class="badge badge-success">+₹14.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Broad Beans (அவரைக்காய்)</strong></td><td>Salem</td><td><strong style="color: #34D399;">₹40 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹44 - 52 / 1kg</strong></td><td><span class="badge badge-success">+₹12.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Cabbage (முட்டைக்கோஸ்)</strong></td><td>Ooty</td><td><strong style="color: #34D399;">₹30 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹33 - 39 / 1kg</strong></td><td><span class="badge badge-success">+₹9.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Carrot (கேரட்)</strong></td><td>Nilgiris (Ooty)</td><td><strong style="color: #34D399;">₹55 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹61 - 72 / 1kg</strong></td><td><span class="badge badge-success">+₹17.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Cauliflower (காலிஃபிளவர்)</strong></td><td>Hosur</td><td><strong style="color: #34D399;">₹35 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹39 - 46 / 1kg</strong></td><td><span class="badge badge-success">+₹11.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Cluster beans (கொத்தவரை)</strong></td><td>Madurai</td><td><strong style="color: #34D399;">₹44 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹48 - 57 / 1kg</strong></td><td><span class="badge badge-success">+₹13.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Coconut (தேங்காய்)</strong></td><td>Pollachi</td><td><strong style="color: #34D399;">₹65 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹72 - 85 / 1kg</strong></td><td><span class="badge badge-success">+₹20.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Colocasia Leaves (சேப்பங்கிழங்கு கீரை)</strong></td><td>Thanjavur</td><td><strong style="color: #34D399;">₹15 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹17 - 20 / 1kg</strong></td><td><span class="badge badge-success">+₹5.0 / 1kg (+33%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Colocasia (சேப்பங்கிழங்கு)</strong></td><td>Salem</td><td><strong style="color: #34D399;">₹29 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹32 - 38 / 1kg</strong></td><td><span class="badge badge-success">+₹9.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Coriander Leaves (கொத்துமல்லி)</strong></td><td>Hosur</td><td><strong style="color: #34D399;">₹13 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹14 - 17 / 1kg</strong></td><td><span class="badge badge-success">+₹4.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Corn (மக்காச்சோளம்)</strong></td><td>Perambalur</td><td><strong style="color: #34D399;">₹30 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹33 - 39 / 1kg</strong></td><td><span class="badge badge-success">+₹9.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Cucumber (வெள்ளரிக்காய்)</strong></td><td>Dindigul</td><td><strong style="color: #34D399;">₹27 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹30 - 35 / 1kg</strong></td><td><span class="badge badge-success">+₹8.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Curry Leaves (கறிவேப்பிலை)</strong></td><td>Karur</td><td><strong style="color: #34D399;">₹36 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹40 - 47 / 1kg</strong></td><td><span class="badge badge-success">+₹11.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Dill Leaves (வெந்தயம் இலைகள்)</strong></td><td>Hosur</td><td><strong style="color: #34D399;">₹11 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹12 - 14 / 1kg</strong></td><td><span class="badge badge-success">+₹3.0 / 1kg (+27%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Drumsticks (முருங்கைக்காய்)</strong></td><td>Aravakurichi</td><td><strong style="color: #34D399;">₹50 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹55 - 65 / 1kg</strong></td><td><span class="badge badge-success">+₹15.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Brinjal (கத்திரிக்காய்)</strong></td><td>Madurai</td><td><strong style="color: #34D399;">₹37 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹41 - 48 / 1kg</strong></td><td><span class="badge badge-success">+₹11.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Brinjal (Big) (பெரிய கத்திரிக்காய்)</strong></td><td>Hosur</td><td><strong style="color: #34D399;">₹85 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹94 - 111 / 1kg</strong></td><td><span class="badge badge-success">+₹26.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Elephant Yam (சேனைக்கிழங்கு)</strong></td><td>Erode</td><td><strong style="color: #34D399;">₹39 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹43 - 51 / 1kg</strong></td><td><span class="badge badge-success">+₹12.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Fenugreek Leaves (வெந்தயக்கீரை)</strong></td><td>Hosur</td><td><strong style="color: #34D399;">₹12 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹13 - 16 / 1kg</strong></td><td><span class="badge badge-success">+₹4.0 / 1kg (+33%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>French Beans (பீன்ஸ்)</strong></td><td>Nilgiris (Ooty)</td><td><strong style="color: #34D399;">₹77 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹85 - 100 / 1kg</strong></td><td><span class="badge badge-success">+₹23.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Garlic (பூண்டு)</strong></td><td>Ooty</td><td><strong style="color: #34D399;">₹184 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹202 - 239 / 1kg</strong></td><td><span class="badge badge-success">+₹55.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Ginger (இஞ்சி)</strong></td><td>Wayanad / Salem</td><td><strong style="color: #34D399;">₹100 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹110 - 130 / 1kg</strong></td><td><span class="badge badge-success">+₹30.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Onion Green (பச்சை வெங்காயம்)</strong></td><td>Hosur</td><td><strong style="color: #34D399;">₹33 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹36 - 43 / 1kg</strong></td><td><span class="badge badge-success">+₹10.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Green Peas (பச்சை பட்டாணி)</strong></td><td>Nilgiris (Ooty)</td><td><strong style="color: #34D399;">₹55 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹61 - 72 / 1kg</strong></td><td><span class="badge badge-success">+₹17.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Ivy Gourd (கோவைக்காய்)</strong></td><td>Dindigul</td><td><strong style="color: #34D399;">₹37 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹41 - 48 / 1kg</strong></td><td><span class="badge badge-success">+₹11.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Lemon (Lime) (எலுமிச்சை)</strong></td><td>Puliyangudi</td><td><strong style="color: #34D399;">₹50 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹55 - 65 / 1kg</strong></td><td><span class="badge badge-success">+₹15.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Mango Raw (மாங்காய்)</strong></td><td>Salem</td><td><strong style="color: #34D399;">₹54 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹59 - 70 / 1kg</strong></td><td><span class="badge badge-success">+₹16.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Mint Leaves (புதினா)</strong></td><td>Coimbatore</td><td><strong style="color: #34D399;">₹5 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹6 - 7 / 1kg</strong></td><td><span class="badge badge-success">+₹2.0 / 1kg (+40%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Mushroom (காளான்)</strong></td><td>Ooty</td><td><strong style="color: #34D399;">₹76 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹84 - 99 / 1kg</strong></td><td><span class="badge badge-success">+₹23.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Mustard Leaves (கடுகு இலைகள்)</strong></td><td>Hosur</td><td><strong style="color: #34D399;">₹12 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹13 - 16 / 1kg</strong></td><td><span class="badge badge-success">+₹4.0 / 1kg (+33%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Ladies Finger (வெண்டைக்காய்)</strong></td><td>Ottanchatram</td><td><strong style="color: #34D399;">₹39 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹43 - 51 / 1kg</strong></td><td><span class="badge badge-success">+₹12.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Pumpkin (பூசணி)</strong></td><td>Coimbatore</td><td><strong style="color: #34D399;">₹20 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹22 - 26 / 1kg</strong></td><td><span class="badge badge-success">+₹6.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Radish (முள்ளங்கி)</strong></td><td>Hosur</td><td><strong style="color: #34D399;">₹32 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹35 - 42 / 1kg</strong></td><td><span class="badge badge-success">+₹10.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Ridge Gourd (பீர்க்கங்காய்)</strong></td><td>Dindigul</td><td><strong style="color: #34D399;">₹38 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹42 - 49 / 1kg</strong></td><td><span class="badge badge-success">+₹11.0 / 1kg (+29%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Shallot (Pearl Onion) (சிறிய வெங்காயம்)</strong></td><td>Perambalur</td><td><strong style="color: #34D399;">₹40 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹44 - 52 / 1kg</strong></td><td><span class="badge badge-success">+₹12.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Snake Gourd (புடலங்காய்)</strong></td><td>Madurai</td><td><strong style="color: #34D399;">₹35 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹39 - 46 / 1kg</strong></td><td><span class="badge badge-success">+₹11.0 / 1kg (+31%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Sorrel Leaves (புளிச்ச கீரை)</strong></td><td>Thanjavur</td><td><strong style="color: #34D399;">₹11 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹12 - 14 / 1kg</strong></td><td><span class="badge badge-success">+₹3.0 / 1kg (+27%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Spinach (கீரை)</strong></td><td>Hosur</td><td><strong style="color: #34D399;">₹11 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹12 - 14 / 1kg</strong></td><td><span class="badge badge-success">+₹3.0 / 1kg (+27%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                  <tr><td><strong>Sweet Potato (இனிப்பு உருளைக்கிழங்கு)</strong></td><td>Cuddalore</td><td><strong style="color: #34D399;">₹33 / 1kg</strong></td><td><strong style="color: #60A5FA;">₹36 - 43 / 1kg</strong></td><td><span class="badge badge-success">+₹10.0 / 1kg (+30%)</span></td><td>📈 Rising (Agrofy AI)</td><td><button class="btn btn-emerald btn-sm liquid-btn-sm">Sell Direct</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Price Trend Visual SVG Chart Card -->
+          <div class="trend-chart-card liquid-glass-card">
+            <div class="chart-header">
+              <div>
+                <h4>Agrofy AI 7-Day Price Forecast: Tomato (Koyambedu vs Local Mandi)</h4>
+                <p>Visualizing Agrofy AI machine learning price disparity and forecast curve over time</p>
+              </div>
+              <span class="badge badge-success liquid-badge-glow">+42.8% Agrofy AI Surplus</span>
+            </div>
+
+            <div class="chart-svg-wrap">
+              <svg viewBox="0 0 800 200" class="trend-svg">
+                <defs>
+                  <linearGradient id="gradKoyambedu" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#2563EB" stop-opacity="0.4"/>
+                    <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Gridlines -->
+                <line x1="50" y1="30" x2="770" y2="30" stroke="#e5e7eb" stroke-dasharray="4"/>
+                <line x1="50" y1="80" x2="770" y2="80" stroke="#e5e7eb" stroke-dasharray="4"/>
+                <line x1="50" y1="130" x2="770" y2="130" stroke="#e5e7eb" stroke-dasharray="4"/>
+                <line x1="50" y1="170" x2="770" y2="170" stroke="#e5e7eb"/>
+
+                <!-- Koyambedu High Price Line (Cobalt Blue) -->
+                <path d="M 60,110 Q 180,60 300,75 T 540,40 T 760,35" fill="none" stroke="#2563EB" stroke-width="4"/>
+                
+                <!-- Local Mandi Low Price Line (Terracotta Amber) -->
+                <path d="M 60,150 Q 180,140 300,145 T 540,135 T 760,130" fill="none" stroke="#D97706" stroke-width="3" stroke-dasharray="6"/>
+
+                <!-- Data Points -->
+                <circle cx="60" cy="110" r="5" fill="#2563EB"/>
+                <circle cx="300" cy="75" r="5" fill="#2563EB"/>
+                <circle cx="540" cy="40" r="5" fill="#2563EB"/>
+                <circle cx="760" cy="35" r="6" fill="#1E40AF"/>
+
+                <!-- Labels -->
+                <text x="60" y="190" font-size="12" fill="#6B7280">Mon</text>
+                <text x="180" y="190" font-size="12" fill="#6B7280">Tue</text>
+                <text x="300" y="190" font-size="12" fill="#6B7280">Wed</text>
+                <text x="420" y="190" font-size="12" fill="#6B7280">Thu</text>
+                <text x="540" y="190" font-size="12" fill="#6B7280">Fri</text>
+                <text x="660" y="190" font-size="12" fill="#6B7280">Sat</text>
+                <text x="760" y="190" font-size="12" fill="#6B7280">Sun (Predicted Peak)</text>
+              </svg>
+            </div>
+            
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-color green"></span> Koyambedu Metro Mandi (₹28-34/kg)</span>
+              <span class="legend-item"><span class="legend-color orange"></span> Local District Mandi (₹18-20/kg)</span>
+            </div>
+          </div>
+
+          <!-- WhatsApp Price Alert Subscription Form -->
+          <div class="alert-subscribe-card liquid-alert-card">
+            <div class="alert-icon">📲</div>
+            <div class="alert-content">
+              <h4 data-en="Get Daily Agrofy AI Price Predictions on WhatsApp / SMS" data-ta="தினசரி அக்ரோஃபை AI மண்டி கணிப்புகளை பெறுக">Get Daily Agrofy AI Price Predictions on WhatsApp / SMS</h4>
+              <p data-en="Free service for Tamil Nadu farmers powered by Agrofy & Agrofy AI. Receive top market rate predictions every morning at 7:00 AM." data-ta="தமிழ்நாடு விவசாயிகளுக்கு முற்றிலும் இலவச சேவை. தினமும் காலை 7 மணிக்கு தகவல் வரும்.">Free service for Tamil Nadu farmers powered by Agrofy & Agrofy AI. Receive top market rate predictions every morning at 7:00 AM.</p>
+            </div>
+            <form class="alert-form" id="whatsappAlertForm">
+              <input type="tel" placeholder="Enter WhatsApp Number (+91)" required>
+              <button type="submit" class="btn btn-emerald liquid-btn" data-en="Subscribe Alerts" data-ta="இலவசமாக பதிவு செய்க">Subscribe Alerts</button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE FOOTER NAVIGATION -->
+      <div class="page-footer-nav section-container">
+        <button class="btn btn-outline page-nav-link" data-page="live-map">← Prev: Live GPS Map</button>
+        <button class="next-section-btn page-nav-link" data-page="weather-advisory">
+          <span>Go to Page 8: Weather & Advisory</span>
+          <span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 8: WEATHER PREDICTION & SEASONAL CROP ADVISORY PAGE -->
+    <div id="weather-advisory" class="page-view">
+      <section class="weather-section section-padding">
+        <div class="section-container">
+          
+          <div class="section-header">
+            <span class="section-tag liquid-glow-tag" data-en="Agrofy AI Weather & Seasonal Crop Advisory" data-ta="அக்ரோஃபை AI வானிலை & பயிர் ஆலோசனை">Agrofy AI Weather & Seasonal Crop Advisory</span>
+            <h2 class="section-title" data-en="Weather Forecast, Seasonal Crop Planning & Growth Advisory" data-ta="மாவட்ட வானிலை முன்கணிப்பு & பருவகால பயிர் மேலாண்மை வழிகாட்டி">Weather Forecast, Seasonal Crop Planning & Growth Advisory</h2>
+            <p class="section-desc" data-en="Real-time 7-day rainfall forecasts, ideal crop planting calendars for Tamil Nadu agricultural seasons (Samba, Kuruvai, Thaladi), and climate-smart advisory." data-ta="7-நாள் மழை கணிப்பு, பயிர் நடவு செய்யும் சரியான பட்டம் மற்றும் தட்பவெப்பநிலை பாதுகாப்பு முறைகள்.">Real-time 7-day rainfall forecasts, ideal crop planting calendars for Tamil Nadu agricultural seasons (Samba, Kuruvai, Thaladi), and climate-smart advisory.</p>
+          </div>
+
+          <!-- INTERACTIVE WEATHER & CROP ADVISORY SIMULATOR CARD -->
+          <div class="weather-simulator-card liquid-glass-card">
+            <div class="weather-card-header">
+              <div class="weather-title-group">
+                <span class="weather-icon-badge">🌦️</span>
+                <div>
+                  <h4>Agrofy AI District Weather & Planting Advisory Console</h4>
+                  <p>Select your district and target crop to receive instant micro-climate predictions and growth recommendations.</p>
+                </div>
+              </div>
+              <span class="badge badge-accent liquid-gold-badge">REAL-TIME WEATHER ENGINE</span>
+            </div>
+
+            <div class="weather-grid">
+              
+              <!-- Weather Input Controls Column -->
+              <div class="weather-inputs-col">
+                <div class="form-group">
+                  <label for="weatherDistrictSelect">Select Farming District (மாவட்டம்):</label>
+                  <select id="weatherDistrictSelect" class="form-select">
+                    <option value="dindigul" selected>Dindigul / Ottanchatram Belt</option>
+                    <option value="thanjavur">Thanjavur Delta Region</option>
+                    <option value="salem">Salem / Dharmapuri Plateau</option>
+                    <option value="madurai">Madurai / Ramanathapuram Belt</option>
+                    <option value="coimbatore">Coimbatore / Tiruppur Belt</option>
+                    <option value="erode">Erode / Perundurai Belt</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="weatherCropSelect">Select Crop Variety (பயிர் வகை):</label>
+                  <select id="weatherCropSelect" class="form-select">
+                    <option value="paddy" selected>Paddy / நெல் (Samba / Kuruvai Season)</option>
+                    <option value="tomato">Tomato / தக்காளி (Hybrid Red)</option>
+                    <option value="shallots">Shallots / சின்ன வெங்காயம் (Dry Bulb)</option>
+                    <option value="turmeric">Turmeric / மஞ்சள் (Long Duration)</option>
+                    <option value="cotton">Cotton / பருத்தி (Rainfed)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Weather Output Advisory Display Card -->
+              <div class="weather-output-col">
+                <div class="weather-result-box liquid-dark-card">
+                  
+                  <div class="w-header-line">
+                    <span class="w-district-title" id="weatherDistrictLabel">Dindigul District Weather</span>
+                    <span class="w-season-badge" id="weatherSeasonBadge">Thaladi Sowing Window</span>
+                  </div>
+
+                  <div class="weather-metrics-row">
+                    <div class="w-stat-box">
+                      <span class="w-sub">7-Day Rain Prob</span>
+                      <div class="w-val blue-text" id="weatherRainProb">65% (Light Rain)</div>
+                    </div>
+                    <div class="w-stat-box">
+                      <span class="w-sub">Avg Humidity</span>
+                      <div class="w-val gold-text" id="weatherHumidity">78% (High)</div>
+                    </div>
+                    <div class="w-stat-box">
+                      <span class="w-sub">Temp Range</span>
+                      <div class="w-val text-light" id="weatherTemp">26°C - 34°C</div>
+                    </div>
+                  </div>
+
+                  <div class="w-advisory-block">
+                    <div class="adv-item">
+                      <strong class="adv-tag green">🌱 Recommended Planting Window:</strong>
+                      <span id="weatherPlantingAdvice">Ideal sowing window active now through Sept 15. Optimum soil moisture available.</span>
+                    </div>
+                    <div class="adv-item">
+                      <strong class="adv-tag orange">⚠️ Irrigation & Spray Advisory:</strong>
+                      <span id="weatherIrrigationAdvice">Hold chemical spray for 48 hours due to expected light showers on Thursday. Ensure field drainage.</span>
+                    </div>
+                    <div class="adv-item">
+                      <strong class="adv-tag blue">🛡️ Pest & Disease Protection:</strong>
+                      <span id="weatherPestAdvice">High humidity alert: Monitor for leaf spot fungus. Apply Trichoderma organic bio-fungicide at root zone.</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 7-DAY WEATHER FORECAST CARDS GRID -->
+          <div class="forecast-section-wrapper margin-top-xl">
+            <h3 class="forecast-heading">7-Day District Weather Forecast & Farm Action Guide</h3>
+            <div class="forecast-grid-7day" id="forecastGrid7Day">
+              <!-- Dynamically populated via script.js -->
+            </div>
+          </div>
+
+          <!-- TAMIL NADU SEASONAL CROP CALENDAR MATRIX TABLE -->
+          <div class="crop-calendar-card liquid-glass-card margin-top-xl">
+            <div class="calendar-header">
+              <div>
+                <h4>Tamil Nadu Seasonal Crop Sowing & Harvest Calendar (பயிர்ப் பட்டம்)</h4>
+                <p>Plan your crop selection aligned with traditional monsoon seasons and peak market prices</p>
+              </div>
+              <span class="badge badge-accent liquid-gold-badge">AGRICULTURAL SEASON GUIDE</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="insights-table calendar-table">
+                <thead>
+                  <tr>
+                    <th>Season Name (பயிர்ப் பட்டம்)</th>
+                    <th>Months (மாதங்கள்)</th>
+                    <th>Ideal Crop Types (ஏற்ற பயிர்கள்)</th>
+                    <th>Agrofy AI Growth Strategy</th>
+                    <th>Expected Yield Window</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Kuruvai (குருவை)</strong></td>
+                    <td>June - September</td>
+                    <td>Short Paddy (ADT 43, ADT 37), Sesame, Green Gram</td>
+                    <td>Irrigated delta water; early sowing yields top price before monsoon floods.</td>
+                    <td><span class="badge badge-success">October Harvest</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Samba (சம்பா)</strong></td>
+                    <td>August - January</td>
+                    <td>Long Paddy (CR 1009, BPT 5204), Turmeric, Maize</td>
+                    <td>North-East monsoon rainfed; store harvest in Cold Vault for January Pongal price surge.</td>
+                    <td><span class="badge badge-success">February Harvest</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Thaladi (தாளடி)</strong></td>
+                    <td>October - February</td>
+                    <td>Medium Paddy, Tomato, Shallots, Chili</td>
+                    <td>Post-monsoon moist soil; high tomato & shallot demand in Chennai wholesale mandi.</td>
+                    <td><span class="badge badge-success">March Harvest</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Navarai (நவரை)</strong></td>
+                    <td>December - May</td>
+                    <td>Summer Paddy, Watermelon, Cucumber, Vegetables</td>
+                    <td>Well-irrigated summer crops; peak demand during summer months with premium rates.</td>
+                    <td><span class="badge badge-success">May Harvest</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SEASONAL CROP ADVISORY BEST PRACTICES CARDS -->
+          <div class="advisory-cards-grid margin-top-xl">
+            <div class="adv-card liquid-card">
+              <div class="adv-icon">🌧️</div>
+              <h4>Monsoon Flood & Moisture Defense</h4>
+              <p>Construct 30cm deep border trenches around fields before October monsoon to prevent waterlogging and root rot in standing crops.</p>
+            </div>
+            <div class="adv-card liquid-card">
+              <div class="adv-icon">☀️</div>
+              <h4>Summer Heatwave Crop Protection</h4>
+              <p>Apply paddy straw mulching over vegetable beds to reduce soil temperature by 4°C and save 35% irrigation water during April-May.</p>
+            </div>
+            <div class="adv-card liquid-card">
+              <div class="adv-icon">🐛</div>
+              <h4>Climate-Triggered Pest Management</h4>
+              <p>Install yellow sticky traps and neem-oil sprays during high humidity spells to organically neutralize whiteflies and thrips.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE FOOTER NAVIGATION -->
+      <div class="page-footer-nav section-container">
+        <button class="btn btn-outline page-nav-link" data-page="market-insights">← Prev: Agrofy AI Prediction</button>
+        <button class="next-section-btn dark-btn page-nav-link" data-page="map-analysis">
+          <span>Go to Page 9: Map Analysis</span>
+          <span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE: MAP ANALYSIS -->
+    <div id="map-analysis" class="page-view">
+      <section class="section-padding dark-section">
+        <div class="section-container">
+          <div class="section-header">
+            <div class="section-badge">🗺️ Live Logistics Intelligence</div>
+            <h2>Tamil Nadu Agri <span class="gradient-text">Map Analysis</span></h2>
+            <p class="section-sub">Real-time heatmap of produce flows, price corridors, truck density, and harvest zones across all 38 districts.</p>
+          </div>
+
+          <div class="map-analysis-grid">
+            <!-- District Heatmap -->
+            <div class="map-analysis-card liquid-glass-card">
+              <div class="mac-card-header">
+                <span class="mac-icon">🌡️</span>
+                <h3>Price Arbitrage Heatmap</h3>
+                <span class="live-badge">● LIVE</span>
+              </div>
+              <div id="analysisMapContainer" style="height:340px;border-radius:12px;overflow:hidden;"></div>
+              <div class="map-legend-row">
+                <span class="legend-dot" style="background:#22c55e"></span><span>Low Price Zone</span>
+                <span class="legend-dot" style="background:#f59e0b"></span><span>Mid Zone</span>
+                <span class="legend-dot" style="background:#ef4444"></span><span>High Demand</span>
+              </div>
+            </div>
+
+            <!-- Route Corridors -->
+            <div class="map-analysis-sidebar">
+              <div class="route-corridor-card liquid-glass-card">
+                <h4>🚛 Active Produce Corridors</h4>
+                <div class="corridor-list">
+                  <div class="corridor-item active-route">
+                    <span class="corridor-dot green"></span>
+                    <div>
+                      <strong>Ottanchatram → Koyambedu</strong>
+                      <p>Tomato · 24 Trucks Active · Avg ₹26/kg</p>
+                      <div class="corridor-bar"><div style="width:82%"></div></div>
+                    </div>
+                  </div>
+                  <div class="corridor-item">
+                    <span class="corridor-dot amber"></span>
+                    <div>
+                      <strong>Perambalur → Chennai</strong>
+                      <p>Onion Big · 18 Trucks · Avg ₹44/kg</p>
+                      <div class="corridor-bar"><div style="width:65%"></div></div>
+                    </div>
+                  </div>
+                  <div class="corridor-item">
+                    <span class="corridor-dot blue"></span>
+                    <div>
+                      <strong>Ooty → Coimbatore</strong>
+                      <p>Carrot / Beans · 12 Trucks · Avg ₹72/kg</p>
+                      <div class="corridor-bar"><div style="width:48%"></div></div>
+                    </div>
+                  </div>
+                  <div class="corridor-item">
+                    <span class="corridor-dot purple"></span>
+                    <div>
+                      <strong>Pollachi → Madurai</strong>
+                      <p>Coconut · 9 Trucks · ₹85/unit</p>
+                      <div class="corridor-bar"><div style="width:35%"></div></div>
+                    </div>
+                  </div>
+                  <div class="corridor-item">
+                    <span class="corridor-dot teal"></span>
+                    <div>
+                      <strong>Trichy → Salem</strong>
+                      <p>Banana / Plantain · 6 Trucks · ₹13/kg</p>
+                      <div class="corridor-bar"><div style="width:22%"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="district-stats-card liquid-glass-card">
+                <h4>📊 District Surplus Index (Today)</h4>
+                <div class="district-stat-row"><span>Dindigul</span><span class="stat-tag green-tag">🔥 High Surplus</span></div>
+                <div class="district-stat-row"><span>Nilgiris (Ooty)</span><span class="stat-tag blue-tag">📦 In Stock</span></div>
+                <div class="district-stat-row"><span>Ramanathapuram</span><span class="stat-tag amber-tag">⚠️ Demand Gap</span></div>
+                <div class="district-stat-row"><span>Perambalur</span><span class="stat-tag green-tag">🔥 High Surplus</span></div>
+                <div class="district-stat-row"><span>Salem</span><span class="stat-tag purple-tag">📈 Price Rise</span></div>
+                <div class="district-stat-row"><span>Trichy</span><span class="stat-tag blue-tag">📦 Stable</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="page-footer-nav section-container">
+        <button class="btn btn-outline page-nav-link" data-page="weather-advisory">← Prev: Weather & Advisory</button>
+        <button class="next-section-btn dark-btn page-nav-link" data-page="cold-vault">
+          <span>Go to Page 10: Cold Vault</span><span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE: COLD VAULT -->
+    <div id="cold-vault" class="page-view">
+      <section class="section-padding dark-section">
+        <div class="section-container">
+          <div class="section-header">
+            <div class="section-badge">❄️ Cold Chain Network</div>
+            <h2>Agrofy <span class="gradient-text">Cold Vault</span> Network</h2>
+            <p class="section-sub">Book refrigerated cold storage and reefer transport across Tamil Nadu. Monitor live temperature, humidity & available capacity in real time.</p>
+          </div>
+
+          <div class="cold-vault-stats">
+            <div class="cold-stat-card liquid-glass-card">
+              <span class="cold-stat-icon">🏭</span>
+              <h3>47</h3><p>Cold Storage Hubs</p>
+            </div>
+            <div class="cold-stat-card liquid-glass-card">
+              <span class="cold-stat-icon">📦</span>
+              <h3>1,24,500 MT</h3><p>Total Capacity</p>
+            </div>
+            <div class="cold-stat-card liquid-glass-card">
+              <span class="cold-stat-icon">🌡️</span>
+              <h3>2°C – 8°C</h3><p>Maintained Range</p>
+            </div>
+            <div class="cold-stat-card liquid-glass-card">
+              <span class="cold-stat-icon">🚛</span>
+              <h3>312</h3><p>Reefer Trucks Active</p>
+            </div>
+          </div>
+
+          <div class="cold-vault-grid">
+            <div class="cold-vault-table-wrap liquid-glass-card">
+              <div class="table-header-row">
+                <h4>❄️ Cold Hub Availability – Live</h4>
+                <span class="live-badge">● LIVE</span>
+              </div>
+              <div class="table-responsive">
+                <table class="cold-table">
+                  <thead><tr><th>Hub Name</th><th>District</th><th>Temp</th><th>Capacity Used</th><th>Rate/MT</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>Agrofy FrostPak A1</td><td>Dindigul</td><td>4°C</td><td><div class="cap-bar"><div style="width:72%;background:#3b82f6"></div></div> 72%</td><td>₹1,200</td><td><span class="status-chip green-chip">Available</span></td></tr>
+                    <tr><td>NilgiRi CoolStore</td><td>Nilgiris (Ooty)</td><td>2°C</td><td><div class="cap-bar"><div style="width:89%;background:#f59e0b"></div></div> 89%</td><td>₹1,450</td><td><span class="status-chip amber-chip">Nearly Full</span></td></tr>
+                    <tr><td>Trichy AgriCold Hub</td><td>Trichy</td><td>6°C</td><td><div class="cap-bar"><div style="width:41%;background:#22c55e"></div></div> 41%</td><td>₹980</td><td><span class="status-chip green-chip">Available</span></td></tr>
+                    <tr><td>Coimbatore FreshVault</td><td>Coimbatore</td><td>5°C</td><td><div class="cap-bar"><div style="width:95%;background:#ef4444"></div></div> 95%</td><td>₹1,100</td><td><span class="status-chip red-chip">Full</span></td></tr>
+                    <tr><td>Salem ColdPlex</td><td>Salem</td><td>3°C</td><td><div class="cap-bar"><div style="width:58%;background:#3b82f6"></div></div> 58%</td><td>₹1,050</td><td><span class="status-chip green-chip">Available</span></td></tr>
+                    <tr><td>Madurai FrostHub</td><td>Madurai</td><td>4°C</td><td><div class="cap-bar"><div style="width:33%;background:#22c55e"></div></div> 33%</td><td>₹900</td><td><span class="status-chip green-chip">Available</span></td></tr>
+                    <tr><td>Koyambedu Metro Cold</td><td>Chennai</td><td>3°C</td><td><div class="cap-bar"><div style="width:97%;background:#ef4444"></div></div> 97%</td><td>₹1,800</td><td><span class="status-chip red-chip">Full</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="cold-vault-side">
+              <div class="cold-book-card liquid-glass-card">
+                <h4>📋 Book Cold Storage Slot</h4>
+                <form id="coldBookingForm">
+                  <div class="form-group">
+                    <label for="coldProduceSelect">Produce Type</label>
+                    <select id="coldProduceSelect" class="form-select">
+                      <option>Tomato / தக்காளி</option>
+                      <option>Onion / வெங்காயம்</option>
+                      <option>Potato / உருளைக்கிழங்கு</option>
+                      <option>Carrot / கேரட்</option>
+                      <option>Leafy Greens / கீரை வகை</option>
+                      <option>Other Vegetable</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="coldVolumeInput">Volume (Metric Tonnes)</label>
+                    <input type="number" id="coldVolumeInput" class="form-input" placeholder="e.g. 5" value="5" min="1" step="0.5" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="coldDistrictSelect">Preferred Hub District</label>
+                    <select id="coldDistrictSelect" class="form-select">
+                      <option value="1200">Dindigul (₹1,200/MT/wk)</option>
+                      <option value="980">Trichy (₹980/MT/wk)</option>
+                      <option value="1050">Salem (₹1,050/MT/wk)</option>
+                      <option value="900">Madurai (₹900/MT/wk)</option>
+                      <option value="1100">Coimbatore (₹1,100/MT/wk)</option>
+                      <option value="1800">Chennai (₹1,800/MT/wk)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="coldDaysInput">Storage Duration (Days)</label>
+                    <input type="number" id="coldDaysInput" class="form-input" placeholder="e.g. 7" value="7" min="1" max="90" required>
+                  </div>
+                  <div class="cold-quote-preview" id="coldQuotePreview">Estimated Quote: <strong>₹ 6,000</strong></div>
+                  <button type="submit" class="btn btn-primary btn-block liquid-btn">❄️ Reserve Cold Slot & Get Quote</button>
+                </form>
+              </div>
+
+              <div class="cold-tip-card liquid-glass-card">
+                <h4>💡 Agrofy Cold Chain Tips</h4>
+                <ul class="cold-tip-list">
+                  <li>🍅 Tomatoes: Store at 10–13°C to prevent chilling injury</li>
+                  <li>🧅 Onions: 0–4°C with 65–70% RH for 6+ months</li>
+                  <li>🥔 Potatoes: 3–5°C prevents sprouting for 3 months</li>
+                  <li>🥕 Carrots & Beetroot: 0–2°C, 95% RH optimal</li>
+                  <li>🌶️ Green Chilli: 7–10°C, 90–95% RH up to 3 weeks</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="page-footer-nav section-container">
+        <button class="btn btn-outline page-nav-link" data-page="map-analysis">← Prev: Map Analysis</button>
+        <button class="next-section-btn dark-btn page-nav-link" data-page="fertilizer">
+          <span>Go to Page 11: Fertilizer & Pest</span><span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE: FERTILIZER & PEST ADVISORY -->
+    <div id="fertilizer" class="page-view">
+      <section class="section-padding dark-section">
+        <div class="section-container">
+          <div class="section-header">
+            <div class="section-badge">🌱 Agri Input Intelligence</div>
+            <h2>Fertilizer & <span class="gradient-text">Pest Advisory</span></h2>
+            <p class="section-sub">Crop-wise fertilizer dose, current market prices, and AI pest alerts for Tamil Nadu's top 20 vegetables. Powered by Agrofy Agri-AI.</p>
+          </div>
+
+          <!-- Fertilizer Price Ticker -->
+          <div class="fert-ticker-wrap liquid-glass-card">
+            <span class="ticker-label">🧪 Input Prices Today:</span>
+            <div class="fert-ticker-viewport">
+              <div class="fert-ticker-scroll">
+                <span>Urea (46% N): ₹266/50kg (Govt. MRP) &nbsp;|&nbsp;</span>
+                <span>DAP (18-46-0): ₹1,350/50kg &nbsp;|&nbsp;</span>
+                <span>MOP (Potash): ₹1,700/50kg &nbsp;|&nbsp;</span>
+                <span>NPK 19-19-19: ₹1,580/25kg &nbsp;|&nbsp;</span>
+                <span>Gypsum: ₹110/40kg &nbsp;|&nbsp;</span>
+                <span>Bio-Trichoderma: ₹180/kg &nbsp;|&nbsp;</span>
+                <span>Neem Oil (5%): ₹220/L &nbsp;|&nbsp;</span>
+                <span>Chlorpyrifos 20 EC: ₹450/L &nbsp;|&nbsp;</span>
+                <span>Urea (46% N): ₹266/50kg (Govt. MRP) &nbsp;|&nbsp;</span>
+                <span>DAP (18-46-0): ₹1,350/50kg &nbsp;|&nbsp;</span>
+                <span>MOP (Potash): ₹1,700/50kg &nbsp;|&nbsp;</span>
+                <span>NPK 19-19-19: ₹1,580/25kg &nbsp;|&nbsp;</span>
+                <span>Gypsum: ₹110/40kg &nbsp;|&nbsp;</span>
+                <span>Bio-Trichoderma: ₹180/kg &nbsp;|&nbsp;</span>
+                <span>Neem Oil (5%): ₹220/L &nbsp;|&nbsp;</span>
+                <span>Chlorpyrifos 20 EC: ₹450/L &nbsp;|&nbsp;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crop Selector + Advisory -->
+          <div class="fert-crop-selector">
+            <h4>Select Your Crop for Fertilizer Schedule:</h4>
+            <div class="fert-crop-btns" id="fertCropBtns">
+              <button class="fert-crop-btn active" data-crop="tomato">🍅 Tomato</button>
+              <button class="fert-crop-btn" data-crop="onion">🧅 Onion</button>
+              <button class="fert-crop-btn" data-crop="potato">🥔 Potato</button>
+              <button class="fert-crop-btn" data-crop="chilli">🌶️ Chilli</button>
+              <button class="fert-crop-btn" data-crop="carrot">🥕 Carrot</button>
+              <button class="fert-crop-btn" data-crop="brinjal">🍆 Brinjal</button>
+              <button class="fert-crop-btn" data-crop="cabbage">🥬 Cabbage</button>
+              <button class="fert-crop-btn" data-crop="banana">🍌 Banana</button>
+            </div>
+          </div>
+
+          <div class="fert-advisory-grid">
+            <div class="fert-schedule-card liquid-glass-card" id="fertScheduleCard">
+              <h4 id="fertCropTitle">🍅 Tomato — Fertilizer Schedule</h4>
+              <div class="table-responsive">
+                <table class="fert-table">
+                  <thead><tr><th>Growth Stage</th><th>Fertilizer</th><th>Dose / Acre</th><th>Method</th></tr></thead>
+                  <tbody id="fertTableBody">
+                    <tr><td>Basal (Before Planting)</td><td>FYM / Compost</td><td>4–5 Tonnes</td><td>Broadcast + Mix</td></tr>
+                    <tr><td>Basal</td><td>DAP (18-46-0)</td><td>50 kg</td><td>Broadcast</td></tr>
+                    <tr><td>15 Days After Transplant</td><td>Urea (46% N)</td><td>25 kg</td><td>Fertigation</td></tr>
+                    <tr><td>30 Days After Transplant</td><td>NPK 19-19-19</td><td>5 kg in 200L water</td><td>Drip Fertigation</td></tr>
+                    <tr><td>Flowering Stage</td><td>MOP (Potash)</td><td>30 kg</td><td>Side Dressing</td></tr>
+                    <tr><td>Fruit Set</td><td>Calcium Nitrate</td><td>4 kg</td><td>Foliar Spray</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="fert-pest-side">
+              <div class="pest-alert-card liquid-glass-card">
+                <h4>🐛 Active Pest Alerts – Tamil Nadu</h4>
+                <div class="pest-alert-item danger">
+                  <span class="pest-icon">🔴</span>
+                  <div>
+                    <strong>Thrips (Thrips palmi)</strong>
+                    <p>Chilli / Onion · Dindigul, Ramanathapuram · Apply Spinosad 45 SC @ 0.3 ml/L</p>
+                  </div>
+                </div>
+                <div class="pest-alert-item warning">
+                  <span class="pest-icon">🟡</span>
+                  <div>
+                    <strong>Early Blight (Alternaria solani)</strong>
+                    <p>Tomato / Potato · Nilgiris, Hosur · Apply Mancozeb 75 WP @ 2.5 g/L</p>
+                  </div>
+                </div>
+                <div class="pest-alert-item warning">
+                  <span class="pest-icon">🟡</span>
+                  <div>
+                    <strong>Stem Borer (Chilo partellus)</strong>
+                    <p>Maize / Corn · Perambalur · Install Pheromone traps @ 5/acre</p>
+                  </div>
+                </div>
+                <div class="pest-alert-item safe">
+                  <span class="pest-icon">🟢</span>
+                  <div>
+                    <strong>Whitefly Pressure</strong>
+                    <p>Brinjal / Capsicum · Salem · Monitor weekly; use Yellow Sticky Traps</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bioinput-card liquid-glass-card">
+                <h4>🌿 Organic / Bio-Input Prices</h4>
+                <div class="bioinput-row"><span>Azospirillum</span><span>₹50/200g packet</span></div>
+                <div class="bioinput-row"><span>Phosphobacteria</span><span>₹50/200g packet</span></div>
+                <div class="bioinput-row"><span>Trichoderma viride</span><span>₹180/kg</span></div>
+                <div class="bioinput-row"><span>Pseudomonas</span><span>₹200/L</span></div>
+                <div class="bioinput-row"><span>Neem Cake</span><span>₹12/kg</span></div>
+                <div class="bioinput-row"><span>Vermicompost</span><span>₹8/kg</span></div>
+                <div class="bioinput-row"><span>Panchagavya (5%)</span><span>₹80/L</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PLANTVILLAGE CROP HEALTH & DISEASE IMAGE SCANNER CARD -->
+          <div class="crop-image-scanner-card liquid-glass-card">
+            <div class="scanner-header">
+              <div>
+                <h3 class="scanner-title">📸 Agrofy AI Crop Health &amp; Leaf Disease Scanner</h3>
+                <p class="scanner-subtitle">Upload a crop leaf photo or test a sample case for instant disease diagnosis &amp; bio-pesticide treatment advice.</p>
+              </div>
+              <span class="badge badge-accent liquid-gold-badge">AI LEAF DIAGNOSIS</span>
+            </div>
+
+            <div class="scanner-body-grid">
+              <div class="upload-dropzone-box" id="dropzoneBox">
+                <input type="file" id="scanFileInput" accept="image/*" style="display: none;">
+                <div class="dz-icon">📷</div>
+                <h4>Click to Upload or Drag &amp; Drop Leaf Image</h4>
+                <p class="dz-sub">Supports JPG, PNG, WEBP from camera or photo gallery</p>
+                <button type="button" class="btn btn-primary btn-sm liquid-btn" id="triggerFileBtn">📁 Browse Photo</button>
+                <div id="imagePreviewWrap" style="margin-top: 1rem; display: none;">
+                  <img id="imagePreviewEl" src="" alt="Crop Leaf Preview" style="max-height: 160px; max-width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);">
+                </div>
+              </div>
+
+              <div class="scan-results-box" id="scanResultsBox">
+                <div class="sr-header">
+                  <span class="sr-label">AI Diagnosis Output</span>
+                  <span id="scanStatusBadge" class="status-chip green-chip">READY TO SCAN</span>
+                </div>
+
+                <div id="scanOutputContent">
+                  <p class="sr-placeholder">Select a sample crop test case below or upload a leaf photo to run AI diagnostic classification:</p>
+                </div>
+
+                <div class="sample-scans-tray">
+                  <span class="sample-tray-label">🧪 Quick Test Sample Cases:</span>
+                  <div class="sample-chips-wrap">
+                    <button type="button" class="sample-scan-chip sample-chip-danger btn-sm" data-sample="Tomato___Early_blight" data-inline="true">🍅 Tomato Early Blight</button>
+                    <button type="button" class="sample-scan-chip sample-chip-danger btn-sm" data-sample="Potato___Late_blight" data-inline="true">🥔 Potato Late Blight</button>
+                    <button type="button" class="sample-scan-chip sample-chip-warn btn-sm" data-sample="Corn_(maize)___Common_rust_" data-inline="true">🌽 Corn Common Rust</button>
+                    <button type="button" class="sample-scan-chip sample-chip-purple btn-sm" data-sample="Grape___Black_rot" data-inline="true">🍇 Grape Black Rot</button>
+                    <button type="button" class="sample-scan-chip sample-chip-safe btn-sm" data-sample="Tomato___healthy" data-inline="true">🍅 Healthy Tomato Crop</button>
+                    <button type="button" class="sample-scan-chip sample-chip-safe btn-sm" data-sample="Pepper,_bell___healthy" data-inline="true">🫑 Healthy Pepper Crop</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="page-footer-nav section-container">
+        <button class="btn btn-outline page-nav-link" data-page="cold-vault">← Prev: Cold Vault</button>
+        <button class="next-section-btn dark-btn page-nav-link" data-page="impact">
+          <span>Go to Page 12: Impact & SDGs</span><span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 9: IMPACT / SDG PAGE -->
+    <div id="impact" class="page-view">
+      <section class="impact-section section-padding dark-section">
+        <div class="section-container">
+          
+          <div class="section-header">
+            <span class="section-tag liquid-glow-tag" data-en="Sustainable Development Impact" data-ta="நிலையான வளர்ச்சி மற்றும் தாக்கம்">Sustainable Development Impact</span>
+            <h2 class="section-title text-light" data-en="Aligned with United Nations Sustainable Development Goals" data-ta="ஐநா சபையின் உலகளாவிய வளர்ச்சி இலக்குகளுடன் ஒருங்கிணைந்தது">Aligned with United Nations Sustainable Development Goals</h2>
+            <p class="section-desc text-light-muted" data-en="Agrofy transforms agricultural waste into farm profit, improving livelihoods and strengthening rural economic resilience with Agrofy AI." data-ta="வேளாண் இழப்புகளை குறைத்து, விவசாயிகளின் வருமானத்தை இரட்டிப்பாக்கும் தொழில்நுட்பம்.">Agrofy transforms agricultural waste into farm profit, improving livelihoods and strengthening rural economic resilience with Agrofy AI.</p>
+          </div>
+
+          <!-- UN SDG Cards Grid -->
+          <div class="sdg-grid">
+            <div class="sdg-card sdg-2 liquid-card">
+              <div class="sdg-badge">SDG 2</div>
+              <h3>Zero Hunger</h3>
+              <p data-en="Reduces post-harvest perishable food spoilage by 30% through direct buyer matching and farmgate cold-chain aggregation." data-ta="வேளாண் விளைபொருட்கள் வீணாவதை 30% வரை குறைத்து உணவு பாதுகாப்பை உறுதி செய்கிறது.">Reduces post-harvest perishable food spoilage by 30% through direct buyer matching and farmgate cold-chain aggregation.</p>
+              <div class="sdg-metric">+30% Harvest Saved</div>
+            </div>
+
+            <div class="sdg-card sdg-8 liquid-card">
+              <div class="sdg-badge">SDG 8</div>
+              <h3>Decent Work & Growth</h3>
+              <p data-en="Increases smallholder farmer net incomes by 35% by cutting 4 layers of predatory middleman commissions." data-ta="இடைத்தரகர்களின் கமிஷன்களை தடுத்து விவசாயிகளின் நிகர வருமானத்தை 35% உயர்த்துகிறது.">Increases smallholder farmer net incomes by 35% by cutting 4 layers of predatory middleman commissions.</p>
+              <div class="sdg-metric">+35% Income Surge</div>
+            </div>
+
+            <div class="sdg-card sdg-12 liquid-card">
+              <div class="sdg-badge">SDG 12</div>
+              <h3>Responsible Consumption</h3>
+              <p data-en="Enables 100% farm-to-fork supply chain transparency, carbon footprint reduction in transport, and sustainable trade." data-ta="விளைபொருள் உற்பத்தி முதல் நுகர்வோர் வரை முழுமையான வெளிப்படைத்தன்மை.">Enables 100% farm-to-fork supply chain transparency, carbon footprint reduction in transport, and sustainable trade.</p>
+              <div class="sdg-metric">100% Traceability</div>
+            </div>
+          </div>
+
+          <!-- Problem & Opportunity Stats Grid -->
+          <div class="problem-stats-grid">
+            <div class="stat-card liquid-dark-card">
+              <div class="stat-val gradient-text">₹92,000 Cr</div>
+              <div class="stat-label">Annual Post-Harvest Spoilage Loss in India</div>
+            </div>
+            <div class="stat-card liquid-dark-card">
+              <div class="stat-val gradient-text">4 - 6</div>
+              <div class="stat-label">Middleman Intermediary Layers Bypassed</div>
+            </div>
+            <div class="stat-card liquid-dark-card">
+              <div class="stat-val gradient-text">3x</div>
+              <div class="stat-label">Faster Payout Settlement vs Traditional APMC Mandis</div>
+            </div>
+          </div>
+
+          <!-- Interactive Impact Calculator Widget -->
+          <div class="impact-calculator-widget liquid-glass-card">
+            <h3 data-en="Agrofy AI Farmer Income & Food Waste Impact Calculator" data-ta="விவசாயி வருமானம் & உணவு சேமிப்பு கணிப்பு கருவி">Agrofy AI Farmer Income & Food Waste Impact Calculator</h3>
+            <p>Drag the sliders below to see potential income surge and food waste saved using Agrofy AI Engine.</p>
+
+            <div class="calc-grid">
+              <div class="calc-inputs">
+                <div class="range-group">
+                  <div class="range-label">
+                    <span data-en="Land Size / Harvest Volume:" data-ta="நிலத்தின் அளவு (ஏக்கர்):">Land Size / Harvest Volume:</span>
+                    <strong id="acresVal">5 Acres</strong>
+                  </div>
+                  <input type="range" id="acresRange" min="1" max="50" value="5" class="liquid-slider">
+                </div>
+
+                <div class="range-group">
+                  <div class="range-label">
+                    <span data-en="Primary Crop Type:" data-ta="முக்கிய பயிர் வகை:">Primary Crop Type:</span>
+                    <strong id="cropTypeLabel">Vegetables / Tomato</strong>
+                  </div>
+                  <select id="calcCropSelect" class="form-select liquid-select">
+                    <option value="35000">Vegetables (Tomato / Shallots / Chili)</option>
+                    <option value="28000">Fruits (Banana / Papaya / Mango)</option>
+                    <option value="18000">Foodgrains (Paddy / Millets)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="calc-results">
+                <div class="res-box green liquid-glow-box">
+                  <span class="res-sub">Estimated Annual Net Income Increase</span>
+                  <div class="res-val" id="extraIncomeVal">₹ 1,75,000</div>
+                </div>
+                <div class="res-box amber liquid-glow-box">
+                  <span class="res-sub">Food Spoilage Saved Annually</span>
+                  <div class="res-val" id="wasteSavedVal">4.2 Tonnes</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE FOOTER NAVIGATION -->
+      <div class="page-footer-nav section-container">
+        <button class="btn btn-outline page-nav-link" data-page="fertilizer">← Prev: Fertilizer & Pest</button>
+        <button class="next-section-btn dark-btn page-nav-link" data-page="about">
+          <span>Go to Page 13: About Agrofy</span>
+          <span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 10: ABOUT PAGE -->
+    <div id="about" class="page-view">
+      <section class="about-section section-padding">
+        <div class="section-container">
+          
+          <div class="section-header">
+            <span class="section-tag liquid-glow-tag" data-en="Our Story & Team" data-ta="எங்கள் கதையும் குழுவும்">Our Story & Team</span>
+            <h2 class="section-title" data-en="Building Equitable Commerce for South Indian Agriculture" data-ta="தென்னிந்திய விவசாயிகளுக்கான வெளிப்படையான வணிக தளம்">Building Equitable Commerce for South Indian Agriculture</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-content">
+              <h3 data-en="Why We Founded Agrofy" data-ta="அக்ரோஃபை ஏன் தொடங்கப்பட்டது?">Why We Founded Agrofy</h3>
+              <p data-en="Agrofy was born out of firsthand experience in Tamil Nadu’s agricultural belts. We observed a heartbreaking paradox: while consumers in Chennai pay ₹35/kg for tomatoes, farmers in Dindigul are forced to distress-sell at ₹10/kg due to lack of market visibility." data-ta="சென்னையில் நுகர்வோர் தக்காளி கிலோ ₹35க்கு வாங்கும்போது, திண்டுக்கல் விவசாயிகள் தகவல் இன்மையால் கிலோ ₹10க்கு விற்கும் கொடுமையை கண்டு துவங்கப்பட்டது.">Agrofy was born out of firsthand experience in Tamil Nadu’s agricultural belts. We observed a heartbreaking paradox: while consumers in Chennai pay ₹35/kg for tomatoes, farmers in Dindigul are forced to distress-sell at ₹10/kg due to lack of market visibility.</p>
+              <p data-en="We built Agrofy powered by Agrofy AI to eliminate price asymmetry through real-time mandi intelligence, simple Tamil voice interfaces, and direct institutional buyer contracts." data-ta="தமிழ் குரல் வழி வசதி மற்றும் நேரலை சந்தை தகவல்கள் மூலம் இந்த இடைவெளியை முற்றிலுமாக ஒழிப்பதே எங்கள் நோக்கம்.">We built Agrofy powered by Agrofy AI to eliminate price asymmetry through real-time mandi intelligence, simple Tamil voice interfaces, and direct institutional buyer contracts.</p>
+            </div>
+
+            <div class="mission-vision-card liquid-glass-card">
+              <div class="mv-block">
+                <h4>🎯 Our Mission</h4>
+                <p>To double smallholder farmer profits by democratizing access to wholesale market data and guaranteed buyer contracts with Agrofy AI.</p>
+              </div>
+              <div class="mv-block">
+                <h4>👁️ Our Vision</h4>
+                <p>To become South India's largest transparent agricultural operating system, handling 1 Million+ tonnes of fair-trade produce by 2028.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team Members Cards Grid -->
+          <div class="team-grid">
+            <div class="team-card liquid-card">
+              <div class="team-avatar liquid-avatar">
+                <span>👨‍🌾</span>
+              </div>
+              <h4>Mohan s</h4>
+              <p class="team-role">Co-Founder & CEO</p>
+            </div>
+
+            <div class="team-card liquid-card">
+              <div class="team-avatar liquid-avatar">
+                <span>💻</span>
+              </div>
+              <h4>ilambarithi n</h4>
+              <p class="team-role">Co-Founder & CTO</p>
+            </div>
+
+            <div class="team-card liquid-card">
+              <div class="team-avatar liquid-avatar">
+                <span>🚚</span>
+              </div>
+              <h4>Tharun p</h4>
+              <p class="team-role">Head of Logistics & Operations</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE FOOTER NAVIGATION -->
+      <div class="page-footer-nav section-container">
+        <button class="btn btn-outline page-nav-link" data-page="impact">← Prev: Impact & SDGs</button>
+        <button class="next-section-btn page-nav-link" data-page="footer-pilot">
+          <span>Go to Page 14: Request Pilot</span>
+          <span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 11: DISTRICT PILOT REQUEST PAGE -->
+    <div id="footer-pilot" class="page-view">
+      <section class="site-footer liquid-footer">
+        <div class="section-container">
+          
+          <!-- District Pilot Request Section -->
+          <div class="pilot-request-wrapper liquid-glass-card">
+            <div class="pilot-text">
+              <span class="badge badge-accent liquid-gold-badge">EXPANSION & TRACTION</span>
+              <h3 data-en="Request a Pilot in Your District / FPO" data-ta="உங்கள் மாவட்டத்தில் பைலட் திட்டம் தொடங்க விண்ணப்பிக்கவும்">Request a Pilot in Your District / FPO</h3>
+              <p data-en="Are you a District Collector, Agri-Officer, FPO Lead, or Commercial Buyer? Let's bring Agrofy & Agrofy AI to your region." data-ta="நீங்கள் FPO தலைவர், வேளாண் அதிகாரி அல்லது கொள்முதல் நிறுவனமா? உங்கள் பகுதியில் சேவை தொடங்க தொடர்பு கொள்ளவும்.">Are you a District Collector, Agri-Officer, FPO Lead, or Commercial Buyer? Let's bring Agrofy & Agrofy AI to your region.</p>
+            </div>
+
+            <form class="pilot-form" id="districtPilotForm">
+              <div class="form-row">
+                <input type="text" placeholder="Full Name *" required>
+                <input type="email" placeholder="Official Email *" required>
+              </div>
+              <div class="form-row">
+                <input type="tel" placeholder="Phone / WhatsApp Number *" required>
+                <select required class="form-select">
+                  <option value="" disabled selected>Select District in Tamil Nadu *</option>
+                  <option value="dindigul">Dindigul</option>
+                  <option value="thanjavur">Thanjavur</option>
+                  <option value="madurai">Madurai</option>
+                  <option value="salem">Salem</option>
+                  <option value="coimbatore">Coimbatore</option>
+                  <option value="tiruchirappalli">Tiruchirappalli</option>
+                  <option value="tirunelveli">Tirunelveli</option>
+                  <option value="chennai">Chennai Region</option>
+                  <option value="other">Other District / State</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <select required class="form-select">
+                  <option value="" disabled selected>You are representing: *</option>
+                  <option value="fpo">Farmer Producer Organization (FPO)</option>
+                  <option value="govt">Government / District Administration</option>
+                  <option value="buyer">Commercial Wholesale Buyer / Exporter</option>
+                  <option value="investor">Agri-Tech Investor / Judge</option>
+                </select>
+              </div>
+              <textarea placeholder="Briefly specify crop types or monthly volume required..." rows="3"></textarea>
+              <button type="submit" class="btn btn-primary btn-block liquid-btn" data-en="Submit District Pilot Request" data-ta="விண்ணப்பத்தை சமர்ப்பிக்கவும்">Submit District Pilot Request</button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE FOOTER NAVIGATION -->
+      <div class="page-footer-nav section-container">
+        <button class="btn btn-outline page-nav-link" data-page="about">← Prev: About Agrofy</button>
+        <button class="next-section-btn page-nav-link" data-page="home">
+          <span>Return to Page 1: Home</span>
+          <span class="arrow-icon">🏠</span>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- GLOBAL FOOTER (PERSISTENT AT BOTTOM OF SITE) -->
+  <!-- GLOBAL FOOTER (PERSISTENT AT BOTTOM OF SITE) -->
+  <footer class="site-global-footer">
+    <div class="footer-top-glow"></div>
+    <div class="section-container">
+      <div class="footer-links-grid">
+        
+        <!-- Brand Column -->
+        <div class="footer-col brand-col">
+          <div class="brand-logo">
+            <div class="logo-icon liquid-glass">🎙️</div>
+            <span class="brand-name">Agro<span class="accent-text">fy</span></span>
+          </div>
+          <p class="brand-desc">Empowering South Indian farmers with Agrofy AI real-time price intelligence, live GPS tracking map, weather forecasts, and direct-to-buyer commerce.</p>
+          <div class="tamil-quote-card">
+            <span class="quote-icon">🌾</span>
+            <p class="tamil-quote">"சுழன்றும்ஏர்ப் பின்னது உலகம் அதனால் உழந்தும் உழவே தலை."</p>
+          </div>
+        </div>
+
+        <!-- Navigation Columns -->
+        <div class="footer-col nav-col">
+          <h4 class="footer-title"><span class="title-icon">🧭</span> Core Features</h4>
+          <ul class="footer-menu">
+            <li><a href="#home" class="page-nav-link" data-page="home"><span class="nav-dot"></span> 1. Home Overview</a></li>
+            <li><a href="#farmers" class="page-nav-link" data-page="farmers"><span class="nav-dot"></span> 2. For Farmers</a></li>
+            <li><a href="#farmer-storage" class="page-nav-link" data-page="farmer-storage"><span class="nav-dot"></span> 3. Farm Storage</a></li>
+            <li><a href="#buyers" class="page-nav-link" data-page="buyers"><span class="nav-dot"></span> 4. For Buyers</a></li>
+            <li><a href="#logistics" class="page-nav-link" data-page="logistics"><span class="nav-dot"></span> 5. Transport &amp; Charges</a></li>
+            <li><a href="#live-map" class="page-nav-link" data-page="live-map"><span class="nav-dot"></span> 6. Live GPS Map</a></li>
+            <li><a href="#market-insights" class="page-nav-link" data-page="market-insights"><span class="nav-dot"></span> 7. Agrofy AI Prediction</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col nav-col">
+          <h4 class="footer-title"><span class="title-icon">⚡</span> Advisory &amp; Services</h4>
+          <ul class="footer-menu">
+            <li><a href="#weather-advisory" class="page-nav-link" data-page="weather-advisory"><span class="nav-dot"></span> 8. Weather &amp; Advisory</a></li>
+            <li><a href="#map-analysis" class="page-nav-link" data-page="map-analysis"><span class="nav-dot"></span> 9. Map Analysis</a></li>
+            <li><a href="#cold-vault" class="page-nav-link" data-page="cold-vault"><span class="nav-dot"></span> 10. Cold Vault</a></li>
+            <li><a href="#fertilizer" class="page-nav-link" data-page="fertilizer"><span class="nav-dot"></span> 11. Fertilizer &amp; Pest</a></li>
+            <li><a href="#impact" class="page-nav-link" data-page="impact"><span class="nav-dot"></span> 12. Impact &amp; SDGs</a></li>
+            <li><a href="#about" class="page-nav-link" data-page="about"><span class="nav-dot"></span> 13. About Us</a></li>
+            <li><a href="#footer-pilot" class="page-nav-link" data-page="footer-pilot"><span class="nav-dot"></span> 14. Request Pilot</a></li>
+          </ul>
+        </div>
+
+        <!-- Helplines & Contact -->
+        <div class="footer-col contact-col">
+          <h4 class="footer-title"><span class="title-icon">📞</span> Support &amp; Contact</h4>
+          <ul class="contact-list">
+            <li>
+              <span class="c-icon">🎧</span>
+              <div>
+                <span class="c-label">Toll-Free Tamil Support</span>
+                <a href="tel:1800247639" class="c-value highlight">1800-AGROFY (1800-247-639)</a>
+              </div>
+            </li>
+            <li>
+              <span class="c-icon">💬</span>
+              <div>
+                <span class="c-label">WhatsApp Farmer Desk</span>
+                <a href="https://wa.me/919876543210" target="_blank" class="c-value">+91 98765 43210</a>
+              </div>
+            </li>
+            <li>
+              <span class="c-icon">✉️</span>
+              <div>
+                <span class="c-label">Official Email</span>
+                <a href="mailto:contact@agrofy.in" class="c-value">contact@agrofy.in</a>
+              </div>
+            </li>
+            <li>
+              <span class="c-icon">🏢</span>
+              <div>
+                <span class="c-label">Head Office</span>
+                <span class="c-value muted">Agri-Incubation Hub, Guindy, Chennai - 600032</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Social & Badges -->
+        <div class="footer-col social-col">
+          <h4 class="footer-title"><span class="title-icon">🌐</span> Connect With Us</h4>
+          <div class="social-chips">
+            <a href="https://twitter.com" target="_blank" rel="noopener" class="social-chip twitter" aria-label="Twitter">
+              <span>🐦</span> Twitter
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-chip linkedin" aria-label="LinkedIn">
+              <span>💼</span> LinkedIn
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-chip youtube" aria-label="YouTube">
+              <span>▶️</span> YouTube
+            </a>
+            <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="social-chip whatsapp" aria-label="WhatsApp">
+              <span>💬</span> WhatsApp
+            </a>
+          </div>
+          <div class="footer-trust-badge">
+            <span class="trust-icon">🛡️</span>
+            <span>Government APMC &amp; Escrow Compliant</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-bar">
+        <p>© 2026 Agrofy Technologies Pvt. Ltd. Powered by Agrofy AI &amp; Price Intelligence.</p>
+        <div class="legal-links">
+          <a href="#footer-pilot" class="legal-toast-link" data-toast="🔒 Agrofy Privacy Policy: Farmer & buyer data is encrypted and APMC-compliant.">Privacy Policy</a>
+          <span class="sep">•</span>
+          <a href="#footer-pilot" class="legal-toast-link" data-toast="📜 Terms of Trade: Direct escrow payout upon weighment OTP verification.">Terms of Trade</a>
+          <span class="sep">•</span>
+          <a href="#footer-pilot" class="legal-toast-link" data-toast="🛡️ Compliant with Tamil Nadu Agricultural Produce Marketing regulations.">APMC Compliance</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FARMER SIGNUP MODAL -->
+  <div class="modal-overlay" id="farmerModal">
+    <div class="modal-card liquid-glass-card">
+      <button class="modal-close" id="closeFarmerModal">&times;</button>
+      <div class="modal-header">
+        <span class="modal-icon">🌾</span>
+        <h3>Join Agrofy as a Farmer</h3>
+        <p>Start receiving top market price alerts and Agrofy AI Voice Assistant guidance for your harvest.</p>
+      </div>
+      <form id="farmerSignupForm">
+        <div class="form-group">
+          <label>Farmer Name (விவசாயி பெயர்)</label>
+          <input type="text" placeholder="e.g. A. Murugesan" required>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number (கைபேசி எண்)</label>
+          <input type="tel" placeholder="10-digit mobile number" required>
+        </div>
+        <div class="form-group">
+          <label>District & Village (மாவட்டம் & கிராமம்)</label>
+          <input type="text" placeholder="e.g. Ottanchatram, Dindigul" required>
+        </div>
+        <div class="form-group">
+          <label>Primary Produce (முக்கிய பயிர்)</label>
+          <select class="form-select" required>
+            <option value="tomato">Tomato / தக்காளி</option>
+            <option value="onion">Shallots / சின்ன வெங்காயம்</option>
+            <option value="paddy">Paddy / நெல்</option>
+            <option value="banana">Banana / வாழை</option>
+            <option value="other">Other Crop</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block liquid-btn">Register & Get Free Agrofy AI Price Alerts</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BUYER SIGNUP MODAL -->
+  <div class="modal-overlay" id="buyerModal">
+    <div class="modal-card liquid-glass-card">
+      <button class="modal-close" id="closeBuyerModal">&times;</button>
+      <div class="modal-header">
+        <span class="modal-icon">🛒</span>
+        <h3>Register as a Verified Buyer</h3>
+        <p>Access direct farm-level supply with Agrofy AI quality guarantees and escrow security.</p>
+      </div>
+      <form id="buyerSignupForm">
+        <div class="form-group">
+          <label>Company / Enterprise Name</label>
+          <input type="text" placeholder="e.g. FreshPicks Supermarkets Ltd." required>
+        </div>
+        <div class="form-group">
+          <label>Business Type</label>
+          <select class="form-select" required>
+            <option value="retail">Supermarket / Retail Chain</option>
+            <option value="hotel">Hotel / Restaurant Chain / Caterer</option>
+            <option value="exporter">Agri Exporter</option>
+            <option value="processor">Food Processor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Contact Email & Phone</label>
+          <input type="text" placeholder="sourcing@company.com / Phone" required>
+        </div>
+        <div class="form-group">
+          <label>Est. Monthly Sourcing Volume (Tonnes)</label>
+          <input type="number" placeholder="e.g. 25" required>
+        </div>
+        <button type="submit" class="btn btn-emerald btn-block liquid-btn">Request Verified Buyer Console Access</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DRIVER / TRANSPORT PARTNER MODAL -->
+  <div class="modal-overlay" id="driverModal">
+    <div class="modal-card liquid-glass-card">
+      <button class="modal-close" id="closeDriverModal">&times;</button>
+      <div class="modal-header">
+        <span class="modal-icon">🚚</span>
+        <h3>Register as a Transport Partner / Driver</h3>
+        <p>Get guaranteed farmgate pickup routes and instant trip earnings directly to your bank account.</p>
+      </div>
+      <form id="driverSignupForm">
+        <div class="form-group">
+          <label>Driver / Owner Name (ஓட்டுநர் பெயர்)</label>
+          <input type="text" placeholder="e.g. S. Karuppasamy" required>
+        </div>
+        <div class="form-group">
+          <label>Vehicle Type & Number (வாகன வகை)</label>
+          <input type="text" placeholder="e.g. 14-ft Reefer / Eicher / Bolero (TN-57-AB-4092)" required>
+        </div>
+        <div class="form-group">
+          <label>Operating District Base (இயங்கும் மாவட்டம்)</label>
+          <select class="form-select" required>
+            <option value="dindigul">Dindigul / Ottanchatram</option>
+            <option value="thanjavur">Thanjavur Delta</option>
+            <option value="salem">Salem / Krishnagiri</option>
+            <option value="madurai">Madurai / Trichy</option>
+            <option value="chennai">Chennai Metro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number (UPI Connected)</label>
+          <input type="tel" placeholder="10-digit mobile number" required>
+        </div>
+        <button type="submit" class="btn btn-emerald btn-block liquid-btn">Register Fleet & Start Trips</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SETTINGS & VERSION UPDATE MODAL -->
+  <div class="modal-overlay" id="settingsModal" aria-hidden="true">
+    <div class="modal-card settings-modal-card liquid-glass-card">
+      <button class="modal-close" id="closeSettingsModal" aria-label="Close Settings">&times;</button>
+      <div class="modal-header settings-modal-header">
+        <span class="modal-icon">⚙️</span>
+        <div>
+          <h3 data-en="Agrofy Settings" data-ta="அக்ரோஃபை அமைப்புகள்">Agrofy Settings</h3>
+          <p data-en="Customize display preferences, voice audio, and check app version updates." data-ta="காட்சி, குரல் உதவி மற்றும் பதிப்பு புதுப்பிப்புகளை நிர்வகிக்கவும்.">Customize display preferences, voice audio, and check app version updates.</p>
+        </div>
+      </div>
+
+      <div class="settings-tabs" role="tablist">
+        <button type="button" class="settings-tab-btn active" data-settings-tab="general" role="tab" aria-selected="true">🎛️ General</button>
+        <button type="button" class="settings-tab-btn" data-settings-tab="updates" role="tab" aria-selected="false">🔄 Version &amp; Updates</button>
+        <button type="button" class="settings-tab-btn" data-settings-tab="voice" role="tab" aria-selected="false">🎙️ Voice &amp; AI</button>
+      </div>
+
+      <!-- TAB 1: GENERAL PREFERENCES -->
+      <div class="settings-panel active" id="settingsPanelGeneral" role="tabpanel">
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong>Interface Language</strong>
+            <span>Switch all labels between English and Tamil (தமிழ்)</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="settingsLangToggleBtn">🇮🇳 Toggle EN / தமிழ்</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong>Compact Layout Density</strong>
+            <span>Tighter card spacing for data-heavy tables &amp; small screens</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="prefCompactMode">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong>Live Mandi Ticker Bar</strong>
+            <span>Show scrolling real-time price updates at the top</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="prefShowTicker" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong>Interactive Sound Chimes</strong>
+            <span>Play subtle chimes on voice prompts and map actions</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="prefSoundFx" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-quick-version">
+          <span>Installed: <strong id="quickVersionLabel">v2.0.0</strong></span>
+          <button type="button" class="btn btn-outline btn-sm" id="jumpToUpdatesBtn">Version &amp; Updates →</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: VERSION CHECK & FEATURE UPDATES -->
+      <div class="settings-panel" id="settingsPanelUpdates" role="tabpanel">
+        <div class="version-box">
+          <div class="version-box-top">
+            <div>
+              <span class="version-eyebrow">AGROFY PLATFORM BUILD</span>
+              <h4 id="versionAppTitle">Agrofy AI Platform</h4>
+            </div>
+            <span class="status-chip blue" id="versionStatusChip">Core v2.0.0</span>
+          </div>
+
+          <div class="version-meta-grid">
+            <div class="v-meta-item">
+              <span class="v-label">Core Version</span>
+              <strong id="versionCoreValue">v2.0.0</strong>
+            </div>
+            <div class="v-meta-item">
+              <span class="v-label">Feature Pack</span>
+              <strong id="versionFeatureValue">v2.0.0</strong>
+            </div>
+            <div class="v-meta-item">
+              <span class="v-label">Latest Available</span>
+              <strong class="green-text" id="versionLatestValue">v2.1.0</strong>
+            </div>
+            <div class="v-meta-item">
+              <span class="v-label">Backend / DB</span>
+              <strong id="versionDbValue">SQLite Active</strong>
+            </div>
+          </div>
+
+          <p class="version-check-message" id="versionCheckMessage">Click <strong>Check Version</strong> to verify server build and available feature updates.</p>
+
+          <div class="version-actions-row">
+            <button type="button" class="btn btn-outline btn-sm flex-1" id="checkVersionBtn">🔍 Check Version</button>
+            <button type="button" class="btn btn-emerald btn-sm flex-1" id="updateFeaturesBtn">⬆️ Update Features</button>
+          </div>
+        </div>
+
+        <div class="feature-pack-card">
+          <h5>Included Feature Enhancements</h5>
+          <ul class="feature-pack-list" id="featureUpdatesList">
+            <li>✅ Bilingual Tamil &amp; English Voice Assistant + Intent Routing</li>
+            <li>✅ Live Cold Vault Quote Estimator &amp; Tamil Nadu Map Analysis</li>
+            <li>✅ PlantVillage Crop Leaf Scanner with Verified Health Labels</li>
+            <li>✅ Refined Responsive Desktop &amp; Mobile Navigation</li>
+          </ul>
+          <span class="version-timestamp" id="versionTimestampText">Not checked in this session yet.</span>
+        </div>
+      </div>
+
+      <!-- TAB 3: VOICE & AI SETTINGS -->
+      <div class="settings-panel" id="settingsPanelVoice" role="tabpanel">
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong>Spoken Reply Language</strong>
+            <span>Default language used by Agrofy AI speech synthesis</span>
+          </div>
+          <select id="settingsVoiceLang" class="form-select-sm settings-select">
+            <option value="ta">🗣️ தமிழ் (Tamil)</option>
+            <option value="en">🗣️ English</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong>Speech Playback Speed</strong>
+            <span>Adjust voice speed for clearer field listening</span>
+          </div>
+          <select id="settingsVoiceSpeed" class="form-select-sm settings-select">
+            <option value="0.85">0.8x Slow</option>
+            <option value="1.0">1.0x Normal</option>
+            <option value="1.15">1.2x Fast</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong>Voice Audio Output</strong>
+            <span>Speak responses aloud automatically</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="settingsSpeechEnabled" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MULTI-OS APP DOWNLOAD & PWA INSTALL MODAL -->
+  <div class="modal-overlay" id="downloadAppModal" aria-hidden="true" hidden role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
+    <div class="modal-card download-modal-card liquid-glass-card">
+      <button type="button" id="closeDownloadAppModal" class="modal-close" aria-label="Close Download App Modal">&times;</button>
+      <div class="modal-header settings-modal-header">
+        <span class="modal-icon">📲</span>
+        <div>
+          <h3 id="downloadModalTitle" data-en="Download Agrofy App" data-ta="அக்ரோஃபை ஆப் பதிவிறக்கம்">Download Agrofy App</h3>
+          <p data-en="Cross-platform standalone app install &amp; downloadable packages for Windows, macOS, Android &amp; iOS." data-ta="Windows, macOS, Android மற்றும் iOS-க்கான நேரடி ஆப் மற்றும் பதிவிறக்கங்கள்.">Cross-platform standalone app install &amp; downloadable packages for Windows, macOS, Android &amp; iOS.</p>
+        </div>
+      </div>
+
+      <div class="download-modal-body">
+        <!-- Instant 1-Click PWA Banner (Works on Windows, macOS, Android & iOS) -->
+        <div class="pwa-install-banner">
+          <div class="pwa-banner-left">
+            <img src="/assets/icon-192.png" alt="Agrofy App Icon" class="pwa-banner-icon">
+            <div>
+              <strong data-en="Instant Standalone App (All 4 OS)" data-ta="உடனடி ஆப் நிறுவல் (4 தளங்கள்)">Instant Standalone App (All 4 OS)</strong>
+              <p id="pwaInstallStatusText" data-en="Install Agrofy directly on Windows, macOS, Android, or iOS without app store delays." data-ta="Windows, macOS, Android அல்லது iOS-இல் நேரடியாக நிறுவவும்.">Install Agrofy directly on Windows, macOS, Android, or iOS without app store delays.</p>
+            </div>
+          </div>
+          <div class="pwa-banner-actions">
+            <button type="button" id="pwaInstallBtn" class="btn btn-primary btn-sm">⚡ <span data-en="Install App Now" data-ta="இப்போது நிறுவவும்">Install App Now</span></button>
+          </div>
+        </div>
+
+        <!-- 4 OS Download Cards -->
+        <div class="download-platforms-grid">
+          <!-- Windows -->
+          <div class="platform-card" data-os="windows">
+            <div class="platform-card-header">
+              <div class="platform-title-wrap">
+                <span class="platform-icon" aria-hidden="true">🪟</span>
+                <div>
+                  <h4>Windows (x64)</h4>
+                  <span class="platform-subtitle">Windows 10 / 11 Desktop</span>
+                </div>
+              </div>
+              <span class="platform-badge badge-compiled">Compiled .exe</span>
+            </div>
+            <p class="platform-desc">Standalone .NET 9 desktop launcher (<code>Agrofy.exe</code>) that starts the local AI backend and opens Agrofy in app window mode.</p>
+            <div class="platform-meta-row">
+              <span>Package: <code>Agrofy-Windows-x64.zip</code></span>
+              <span id="pkgSize-windows" class="pkg-size-pill">Loading size…</span>
+            </div>
+            <a href="/downloads/Agrofy-Windows-x64.zip" download="Agrofy-Windows-x64.zip" class="btn btn-primary btn-sm btn-block platform-download-link" data-platform="Windows">
+              ⬇️ Download Windows .exe Zip
+            </a>
+          </div>
+
+          <!-- macOS -->
+          <div class="platform-card" data-os="macos">
+            <div class="platform-card-header">
+              <div class="platform-title-wrap">
+                <span class="platform-icon" aria-hidden="true">🍎</span>
+                <div>
+                  <h4>macOS (Apple Silicon / Intel)</h4>
+                  <span class="platform-subtitle">macOS 12+ Desktop</span>
+                </div>
+              </div>
+              <span class="platform-badge badge-bundle">.app + Electron</span>
+            </div>
+            <p class="platform-desc">Includes ready-to-launch <code>Agrofy.app</code> macOS app bundle plus full Electron project to build a signed <code>.dmg</code> on Mac or CI.</p>
+            <div class="platform-meta-row">
+              <span>Package: <code>Agrofy-macOS-App.zip</code></span>
+              <span id="pkgSize-macos" class="pkg-size-pill">Loading size…</span>
+            </div>
+            <div class="platform-actions-row">
+              <a href="/downloads/Agrofy-macOS-App.zip" download="Agrofy-macOS-App.zip" class="btn btn-outline btn-sm platform-download-link" data-platform="macOS">
+                ⬇️ macOS .app Zip
+              </a>
+              <button type="button" class="btn btn-outline btn-sm os-guide-btn" data-guide="macos">🧭 Safari Dock Guide</button>
+            </div>
+          </div>
+
+          <!-- Android -->
+          <div class="platform-card" data-os="android">
+            <div class="platform-card-header">
+              <div class="platform-title-wrap">
+                <span class="platform-icon" aria-hidden="true">🤖</span>
+                <div>
+                  <h4>Android (APK / PWA)</h4>
+                  <span class="platform-subtitle">Android 8+ Mobile</span>
+                </div>
+              </div>
+              <span class="platform-badge badge-mobile">PWA + Capacitor</span>
+            </div>
+            <p class="platform-desc">Use <strong>Install App Now</strong> in Chrome/Edge on Android for instant home-screen install, or build a native <code>.apk</code> with Capacitor.</p>
+            <div class="platform-meta-row">
+              <span>Package: <code>Agrofy-Android-Project.zip</code></span>
+              <span id="pkgSize-android" class="pkg-size-pill">Loading size…</span>
+            </div>
+            <div class="platform-actions-row">
+              <a href="/downloads/Agrofy-Android-Project.zip" download="Agrofy-Android-Project.zip" class="btn btn-outline btn-sm platform-download-link" data-platform="Android">
+                ⬇️ Android Project Zip
+              </a>
+              <button type="button" class="btn btn-outline btn-sm os-guide-btn" data-guide="android">📱 Install on Phone</button>
+            </div>
+          </div>
+
+          <!-- iOS -->
+          <div class="platform-card" data-os="ios">
+            <div class="platform-card-header">
+              <div class="platform-title-wrap">
+                <span class="platform-icon" aria-hidden="true">📱</span>
+                <div>
+                  <h4>iOS (iPhone &amp; iPad)</h4>
+                  <span class="platform-subtitle">iOS 15+ Mobile</span>
+                </div>
+              </div>
+              <span class="platform-badge badge-mobile">Safari PWA + Xcode</span>
+            </div>
+            <p class="platform-desc">Install immediately from Safari via <strong>Share → Add to Home Screen</strong>, or open the synced Capacitor Xcode project on macOS for <code>.ipa</code>.</p>
+            <div class="platform-meta-row">
+              <span>Package: <code>Agrofy-iOS-Project.zip</code></span>
+              <span id="pkgSize-ios" class="pkg-size-pill">Loading size…</span>
+            </div>
+            <div class="platform-actions-row">
+              <a href="/downloads/Agrofy-iOS-Project.zip" download="Agrofy-iOS-Project.zip" class="btn btn-outline btn-sm platform-download-link" data-platform="iOS">
+                ⬇️ iOS Project Zip
+              </a>
+              <button type="button" class="btn btn-outline btn-sm os-guide-btn" data-guide="ios">🍏 Safari Install Steps</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual OS Install Guide Box -->
+        <div id="osInstallGuideBox" class="ios-guide-box" hidden>
+          <div class="ios-guide-header">
+            <strong id="osGuideTitle">Install Guide</strong>
+            <button type="button" id="closeOsGuideBtn" class="ios-guide-close" aria-label="Close Install Guide">✕</button>
+          </div>
+          <ol id="osGuideSteps" class="ios-guide-steps"></ol>
+        </div>
+
+        <!-- Transparent Build & CI Info -->
+        <div class="download-footnote">
+          <span>⚙️ Automated native installers (<code>.exe</code>, <code>.dmg</code>, <code>.apk</code>, <code>.ipa</code>) are also configured in <code>.github/workflows/build-apps.yml</code>.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ULTRA-INTERACTIVE FLOATING AGROFY AI VOICE POP-UP WIDGET (BOTTOM RIGHT) -->
+  <div class="chatbro-container" id="geminiVoiceContainer">
+    <button id="chatbroFab" class="chatbro-fab gemini-voice-fab" aria-label="Open Agrofy AI Voice Assistant">
+      <span class="fab-pulse-ring"></span>
+      <div class="fab-icon-wrap">
+        <span class="fab-emoji">🎙️</span>
+      </div>
+      <div class="fab-tooltip">Agrofy AI Voice Assistant! 🎙️✨</div>
+    </button>
+
+    <div id="chatbroWindow" class="chatbro-window gemini-voice-window">
+      <div class="chatbro-header gemini-voice-header">
+        <div class="chatbro-header-top">
+          <div class="chatbro-user-info">
+            <div class="chatbro-avatar gemini-avatar">🎙️</div>
+            <div>
+              <h4 class="chatbro-title">Agrofy AI Voice Assistant</h4>
+              <span class="chatbro-status" id="voiceStatusBadge"><span class="status-dot green-dot-pulse"></span> Trained in Tamil &amp; English Voice NLU</span>
+            </div>
+          </div>
+          <button id="closeChatbroBtn" class="chatbro-close-btn" aria-label="Close Assistant">&times;</button>
+        </div>
+        <div class="voice-header-actions">
+          <select id="voiceLangSelect" class="voice-speed-select" title="Voice Spoken Audio Language">
+            <option value="ta" selected>🗣️ தமிழ் (Tamil)</option>
+            <option value="en">🗣️ English</option>
+          </select>
+          <select id="voiceSpeedSelect" class="voice-speed-select" title="Voice Audio Speed">
+            <option value="0.85">0.8x Slow</option>
+            <option value="1.0" selected>1.0x Voice</option>
+            <option value="1.15">1.2x Fast</option>
+          </select>
+          <button id="toggleSpeechAudioBtn" class="speech-toggle-btn" title="Toggle Speech Audio Output">🔊 Audio On</button>
+        </div>
+      </div>
+
+      <!-- Live Voice Mic & Audio Wave Spectrum Visualizer Banner -->
+      <div class="gemini-mic-banner">
+        <button id="geminiLiveMicBtn" class="gemini-mic-record-btn" aria-label="Tap to Record Voice">
+          <span class="mic-glow-ring"></span>
+          <span class="mic-icon-large">🎙️</span>
+        </button>
+        
+        <div class="mic-status-text" id="geminiMicStatusLabel">Tap Mic or Pick Bilingual Voice Prompt Below</div>
+        
+        <div class="mic-wave-bars" id="geminiMicWaveVisualizer">
+          <div class="m-wave"></div><div class="m-wave"></div><div class="m-wave"></div><div class="m-wave"></div><div class="m-wave"></div><div class="m-wave"></div><div class="m-wave"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Quick Voice Intent Category Chips -->
+      <div class="voice-category-bar">
+        <button class="v-cat-btn active" data-cat="all">🌟 All Prompts</button>
+        <button class="v-cat-btn" data-cat="price">💰 Mandi Rates</button>
+        <button class="v-cat-btn" data-cat="freight">🚚 Freight / Map</button>
+        <button class="v-cat-btn" data-cat="weather">🌦️ Weather</button>
+        <button class="v-cat-btn" data-cat="storage">❄️ Cold Vault</button>
+        <button class="v-cat-btn" data-cat="agri">🌱 Fertilizer & Pest</button>
+      </div>
+
+      <div class="chatbro-body" id="chatbroBody">
+        <div class="chatbro-msg bot">
+          <div class="msg-content">
+            வணக்கம்! 🎙️ I am <strong>Agrofy AI Voice Assistant</strong>. Speak or type any vegetable name, weather query, cold storage, or fertilizer question in <em>Tamil or English</em> (e.g., <em>இஞ்சி, தக்காளி, வெங்காயம், பூண்டு</em>)!
+          </div>
+          <span class="msg-time">Just now</span>
+        </div>
+      </div>
+
+      <!-- Interactive Clickable / Speakable Prompt Chips -->
+      <div class="chatbro-pills" id="voicePromptPillsTrack">
+        <!-- Price chips -->
+        <button class="chat-pill-btn" data-cat="price" data-query="இஞ்சி">🫚 Ginger / இஞ்சி விலை</button>
+        <button class="chat-pill-btn" data-cat="price" data-query="தக்காளி">🍅 Tomato / தக்காளி விலை</button>
+        <button class="chat-pill-btn" data-cat="price" data-query="சின்ன வெங்காயம்">🧅 Shallots / சின்ன வெங்காயம்</button>
+        <button class="chat-pill-btn" data-cat="price" data-query="பெரிய வெங்காயம்">🧅 Big Onion / பெரிய வெங்காயம்</button>
+        <button class="chat-pill-btn" data-cat="price" data-query="பூண்டு">🧄 Garlic / பூண்டு விலை</button>
+        <button class="chat-pill-btn" data-cat="price" data-query="உருளைக்கிழங்கு">🥔 Potato / உருளைக்கிழங்கு</button>
+        <button class="chat-pill-btn" data-cat="price" data-query="பச்சை மிளகாய்">🌶️ Green Chilli / பச்சை மிளகாய்</button>
+        <button class="chat-pill-btn" data-cat="price" data-query="கேரட்">🥕 Carrot / கேரட் விலை</button>
+        <button class="chat-pill-btn" data-cat="price" data-query="கத்திரிக்காய்">🍆 Brinjal / கத்திரிக்காய்</button>
+        <button class="chat-pill-btn" data-cat="price" data-query="பீட்ரூட்">🔴 Beetroot / பீட்ரூட் விலை</button>
+        <button class="chat-pill-btn" data-cat="price" data-query="தேங்காய்">🥥 Coconut / தேங்காய் விலை</button>
+        <!-- Map chips -->
+        <button class="chat-pill-btn" data-cat="freight" data-query="map analysis ottanchatram">🗺️ Map: Ottanchatram Routes</button>
+        <button class="chat-pill-btn" data-cat="freight" data-query="truck routes dindigul to chennai">🚛 Truck Routes Dindigul→Chennai</button>
+        <button class="chat-pill-btn" data-cat="freight" data-query="price corridor ooty">📍 Ooty Price Corridor</button>
+        <!-- Weather chips -->
+        <button class="chat-pill-btn" data-cat="weather" data-query="weather dindigul">🌦️ Weather – Dindigul</button>
+        <button class="chat-pill-btn" data-cat="weather" data-query="weather thanjavur">🌧️ Weather – Thanjavur</button>
+        <button class="chat-pill-btn" data-cat="weather" data-query="weather ooty">🌤️ Weather – Nilgiris</button>
+        <button class="chat-pill-btn" data-cat="weather" data-query="weather madurai">☀️ Weather – Madurai</button>
+        <button class="chat-pill-btn" data-cat="weather" data-query="rain forecast chennai">🌧️ Rain Forecast Chennai</button>
+        <!-- Cold Vault chips -->
+        <button class="chat-pill-btn" data-cat="storage" data-query="cold storage dindigul">❄️ Cold Hub – Dindigul</button>
+        <button class="chat-pill-btn" data-cat="storage" data-query="cold vault trichy">❄️ Cold Hub – Trichy</button>
+        <button class="chat-pill-btn" data-cat="storage" data-query="cold storage rate per tonne">💰 Cold Storage Rate</button>
+        <button class="chat-pill-btn" data-cat="storage" data-query="cold chain tomato">🍅 Tomato Cold Storage</button>
+        <!-- Fertilizer & Image Scan chips -->
+        <button class="chat-pill-btn" data-cat="agri" data-query="urea price">🧪 Urea Price Today</button>
+        <button class="chat-pill-btn" data-cat="agri" data-query="dap fertilizer">🧪 DAP Price</button>
+        <button class="chat-pill-btn sample-scan-chip" data-cat="agri" data-sample="Tomato___Early_blight" style="background:rgba(239,68,68,0.2); border-color:#f87171; color:#fff;">📸 Scan Tomato Leaf</button>
+        <button class="chat-pill-btn sample-scan-chip" data-cat="agri" data-sample="Potato___Late_blight" style="background:rgba(239,68,68,0.2); border-color:#f87171; color:#fff;">📸 Scan Potato Leaf</button>
+        <button class="chat-pill-btn sample-scan-chip" data-cat="agri" data-sample="Corn_(maize)___healthy" style="background:rgba(34,197,94,0.2); border-color:#4ade80; color:#fff;">📸 Scan Healthy Corn</button>
+        <button class="chat-pill-btn sample-scan-chip" data-cat="agri" data-sample="Tomato___healthy" style="background:rgba(34,197,94,0.2); border-color:#4ade80; color:#fff;">📸 Scan Healthy Tomato</button>
+      </div>
+
+      <form class="chatbro-input-area" id="chatbroForm">
+        <button type="button" id="uploadImageBtn" class="chatbro-img-btn" title="Upload Leaf / Crop Photo for Disease Scan">📷</button>
+        <input type="file" id="aiImageInput" accept="image/*" style="display:none;">
+        <input type="text" id="chatbroInput" placeholder="Speak, type, or upload photo..." required autocomplete="off">
+        <button type="submit" class="chatbro-send-btn" aria-label="Send Message">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Leaflet JS Library -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script src="script.js"></script>
+</body>
+</html>

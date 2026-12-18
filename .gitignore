@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+apps/desktop/node_modules/
+apps/mobile/node_modules/
+
+# Native build outputs generated locally/CI
+apps/desktop/release/
+apps/mobile/android/
+apps/mobile/ios/
+apps/windows/AgrofyDesktop/bin/
+apps/windows/AgrofyDesktop/obj/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment & local logs
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+agrofy.db-journal
+agrofy.db-wal
+agrofy.db-shm

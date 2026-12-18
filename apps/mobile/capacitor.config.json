@@ -1,0 +1,15 @@
+{
+  "appId": "in.agrofy.app",
+  "appName": "Agrofy",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#020617"
+    }
+  }
+}
